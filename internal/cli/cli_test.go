@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"github.com/fdbiondi/learning-tracker/internal/core"
+	"github.com/fdbiondi/learning-tracker/internal/importer"
 	"github.com/fdbiondi/learning-tracker/internal/nativehost"
 )
 
@@ -168,7 +170,7 @@ func TestAddFailed(t *testing.T) {
 	setup(t)
 	const u = "https://master.dev/courses/demo/"
 	boom := true
-	Fetch = func(string) (*core.Imported, error) {
+	Fetch = func(string, importer.Progress) (*core.Imported, error) {
 		if boom {
 			return nil, errors.New("sin red " + strings.Repeat("x", 300))
 		}
@@ -202,7 +204,7 @@ func TestAddFailed(t *testing.T) {
 
 func TestAdd(t *testing.T) {
 	vault := setup(t)
-	Fetch = func(u string) (*core.Imported, error) {
+	Fetch = func(u string, _ importer.Progress) (*core.Imported, error) {
 		if _, ok := core.ParseYouTube(u); ok {
 			return &core.Imported{Warning: "se omitieron 1 videos privados o borrados", Course: core.CourseInfo{
 				Slug: "go-en-youtube", Source: "youtube", URL: "https://www.youtube.com/watch?v=longvid0001", Title: "Go en YouTube", Teacher: "Canal",
@@ -248,6 +250,73 @@ func TestAdd(t *testing.T) {
 	}
 	mustRun(t, "add", "https://youtu.be/longvid0001")
 	note(t, vault, "go-en-youtube")
+}
+
+// runSplit runs learn with stdout and stderr in separate buffers.
+func runSplit(t *testing.T, args ...string) (stdout, stderr string, err error) {
+	t.Helper()
+	root := NewRoot()
+	var o, e bytes.Buffer
+	root.SetOut(&o)
+	root.SetErr(&e)
+	root.SetArgs(args)
+	err = root.Execute()
+	return o.String(), e.String(), err
+}
+
+func TestAddProgress(t *testing.T) {
+	const u = "https://master.dev/courses/demo/"
+	fail := false
+	Fetch = func(_ string, p importer.Progress) (*core.Imported, error) {
+		if p != nil {
+			p(importer.StageLessons)
+		}
+		if fail {
+			return nil, errors.New("sin red")
+		}
+		return &core.Imported{Course: core.CourseInfo{Slug: "demo", Source: "master.dev", URL: u, Title: "Demo",
+			Chapters: []core.ChapterInfo{{Title: "Intro", Dur: 60}}}}, nil
+	}
+	orig := isTerminal
+	t.Cleanup(func() { Fetch = nil; isTerminal = orig })
+
+	// Not a terminal: stderr stays empty.
+	isTerminal = func(io.Writer) bool { return false }
+	vaultPlain := setup(t)
+	plainOut, plainErr, err := runSplit(t, "add", u)
+	if err != nil || plainErr != "" {
+		t.Fatalf("no tty: err=%v stderr=%q", err, plainErr)
+	}
+
+	// Terminal: stages on stderr, cleared at the end, same stdout.
+	isTerminal = func(io.Writer) bool { return true }
+	vault := setup(t)
+	out, errOut, err := runSplit(t, "add", u)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.ReplaceAll(out, vault, "VAULT") != strings.ReplaceAll(plainOut, vaultPlain, "VAULT") {
+		t.Errorf("stdout differs:\n%q\n%q", out, plainOut)
+	}
+	for _, want := range []string{"consultando la fuente", "leyendo lecciones", "guardando"} {
+		if !strings.Contains(errOut, want) {
+			t.Errorf("stderr lacks %q: %q", want, errOut)
+		}
+	}
+	if !strings.HasSuffix(errOut, clearLine) || strings.Contains(out, "\x1b") {
+		t.Errorf("stderr=%q stdout=%q", errOut, out)
+	}
+
+	// Error: the line is cleared and the error is the same.
+	fail = true
+	setup(t)
+	out, errOut, err = runSplit(t, "add", u)
+	if err == nil || err.Error() != "sin red" || out != "" {
+		t.Errorf("err=%v stdout=%q", err, out)
+	}
+	if !strings.HasSuffix(errOut, clearLine) || !strings.Contains(errOut, "leyendo lecciones") {
+		t.Errorf("stderr on error: %q", errOut)
+	}
 }
 
 func TestInitAndConfig(t *testing.T) {

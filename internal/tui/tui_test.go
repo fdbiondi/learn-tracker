@@ -44,7 +44,7 @@ func setup(t *testing.T) *fixture {
 		VaultPath: vault,
 		Now:       func() time.Time { return time.Date(2026, 1, 8, 21, 40, 0, 0, time.UTC) },
 		Open:      func(u string) error { f.opened = append(f.opened, u); return nil },
-		Fetch: func(u string) (*core.Imported, error) {
+		Fetch: func(u string, _ importer.Progress) (*core.Imported, error) {
 			if _, ok := core.ParseYouTube(u); ok {
 				return &core.Imported{Warning: "se omitieron 1 videos privados o borrados", Course: core.CourseInfo{
 					Slug: "go-en-youtube", Source: "youtube", URL: "https://www.youtube.com/playlist?list=PLtest0001", Title: "Go en YouTube",
@@ -80,8 +80,24 @@ func (f *fixture) keys(t *testing.T, keys ...string) {
 		_, cmd := f.m.Update(msg)
 		// Run commands that write (import), not the cursor blink.
 		if cmd != nil && f.m.busy {
-			f.m.Update(cmd())
+			f.feed(cmd)
 		}
+	}
+}
+
+// feed runs cmd and gives its message to the model; a batch runs in order
+// (the import first, then the stage reader and the spinner tick).
+func (f *fixture) feed(cmd tea.Cmd) {
+	switch msg := cmd().(type) {
+	case tea.BatchMsg:
+		for _, c := range msg {
+			if c != nil {
+				f.feed(c)
+			}
+		}
+	case nil:
+	default:
+		f.m.Update(msg)
 	}
 }
 
@@ -283,7 +299,7 @@ func TestAddFailed(t *testing.T) {
 			t.Errorf("pending = %v, %v; want %d", l, err, want)
 		}
 	}
-	f.m.o.Fetch = func(string) (*core.Imported, error) { return nil, errors.New("sin red") }
+	f.m.o.Fetch = func(string, importer.Progress) (*core.Imported, error) { return nil, errors.New("sin red") }
 	add("https://master.dev/courses/new/")
 	if v := f.view(); !strings.Contains(v, "error: sin red") {
 		t.Errorf("failed add:\n%s", v)
@@ -294,6 +310,34 @@ func TestAddFailed(t *testing.T) {
 	f.m.o.Fetch = good
 	add("https://master.dev/courses/new/")
 	count(1)
+}
+
+func TestAddStage(t *testing.T) {
+	f := setup(t)
+	f.m.busy, f.m.label = true, "demo"
+	f.m.Update(stageMsg{importer.StageLessons})
+	if v := f.view(); !strings.Contains(v, "importando demo") || !strings.Contains(v, "leyendo lecciones…") {
+		t.Errorf("busy view:\n%s", v)
+	}
+	stages := []string{"consultando la fuente", "leyendo lecciones", "guardando"}
+	for _, ok := range []bool{true, false} {
+		f.m.busy = true
+		f.m.Update(stageMsg{importer.StageSaving})
+		msg := addedMsg{text: "importado demo"}
+		if !ok {
+			msg = addedMsg{err: errors.New("sin red")}
+		}
+		f.m.Update(msg)
+		v := f.view()
+		for _, s := range stages {
+			if strings.Contains(v, s) {
+				t.Errorf("ok=%v: stage %q still shown:\n%s", ok, s, v)
+			}
+		}
+		if f.m.stage != 0 || f.m.busy {
+			t.Errorf("ok=%v: stage=%v busy=%v", ok, f.m.stage, f.m.busy)
+		}
+	}
 }
 
 func TestObsidianURI(t *testing.T) {

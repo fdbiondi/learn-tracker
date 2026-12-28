@@ -66,7 +66,25 @@ func (a *app) addCmd() *cobra.Command {
 			if !dry {
 				defer func() { err = importer.DefaultFailLog().Track(args[0], err, Now()) }()
 			}
-			n, res, err := importer.Prepare(a.cfg.CoursesPath(), args[0], slug, a.today(), a.fetch())
+			// Progress goes to stderr, only on a terminal; it is cleared
+			// before anything is printed to stdout and on every exit.
+			var sp *spinner
+			begin := func() importer.Progress {
+				if w := cmd.ErrOrStderr(); isTerminal(w) {
+					sp = newSpinner(w)
+					return sp.Set
+				}
+				return nil
+			}
+			end := func() {
+				if sp != nil {
+					sp.Stop()
+					sp = nil
+				}
+			}
+			defer end()
+			n, res, err := importer.Prepare(a.cfg.CoursesPath(), args[0], slug, a.today(), a.fetch(), begin())
+			end()
 			if err != nil {
 				return err
 			}
@@ -84,7 +102,9 @@ func (a *app) addCmd() *cobra.Command {
 				_, err := a.out.Write(n.Bytes())
 				return err
 			}
-			if err := core.Write(n); err != nil {
+			err = importer.Save(n, begin())
+			end()
+			if err != nil {
 				return err
 			}
 			fmt.Fprintln(a.out, "escrito:", a.rel(n.Path))

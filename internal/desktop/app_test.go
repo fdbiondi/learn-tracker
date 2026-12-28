@@ -39,7 +39,7 @@ func setup(t *testing.T) *fixture {
 		VaultPath: vault,
 		Now:       func() time.Time { return time.Date(2026, 1, 8, 21, 40, 0, 0, time.UTC) },
 		Open:      func(u string) error { f.opened = append(f.opened, u); return nil },
-		Fetch: func(u string) (*core.Imported, error) {
+		Fetch: func(u string, _ importer.Progress) (*core.Imported, error) {
 			if _, ok := core.ParseYouTube(u); ok {
 				return &core.Imported{Warning: "se omitieron 1 videos privados o borrados", Course: core.CourseInfo{
 					Slug: "go-en-youtube", Source: "youtube", URL: "https://www.youtube.com/playlist?list=PLtest0001", Title: "Go en YouTube",
@@ -280,6 +280,23 @@ func TestAdd(t *testing.T) {
 	}
 }
 
+func TestAddStage(t *testing.T) {
+	f := setup(t)
+	eq(t, "idle", f.a.AddStage(), "")
+	good := f.a.o.Fetch
+	var during string
+	f.a.o.Fetch = func(u string, p importer.Progress) (*core.Imported, error) {
+		p(importer.StageLessons)
+		during = f.a.AddStage()
+		return good(u, p)
+	}
+	if r := f.a.Add("https://master.dev/courses/new/"); !r.OK {
+		t.Fatalf("add: %+v", r)
+	}
+	eq(t, "during fetch", during, "leyendo lecciones")
+	eq(t, "after add", f.a.AddStage(), "")
+}
+
 func TestFrontendEmbedded(t *testing.T) {
 	for _, p := range []string{"frontend/index.html", "frontend/app.js", "frontend/style.css", "frontend/fonts/BarlowCondensed-700.woff2", "frontend/fonts/OFL.txt"} {
 		if _, err := fs.Stat(Frontend, p); err != nil {
@@ -293,11 +310,12 @@ func TestAddFailed(t *testing.T) {
 	log := importer.FailLog{Path: filepath.Join(t.TempDir(), "add-failed.log")}
 	f.a.o.Failed = log
 	good := f.a.o.Fetch
-	f.a.o.Fetch = func(string) (*core.Imported, error) { return nil, errors.New("sin red") }
+	f.a.o.Fetch = func(string, importer.Progress) (*core.Imported, error) { return nil, errors.New("sin red") }
 	const u = "https://master.dev/courses/new/"
 	if r := f.a.Add(u); r.OK || r.Msg != "error: sin red" {
 		t.Errorf("failed add: %+v", r)
 	}
+	eq(t, "stage after failed add", f.a.AddStage(), "")
 	if l, err := log.Pending(); err != nil || len(l) != 1 || l[0].URL != u {
 		t.Errorf("pending: %v %v", l, err)
 	}

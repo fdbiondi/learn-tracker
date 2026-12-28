@@ -8,6 +8,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/fdbiondi/learning-tracker/internal/config"
+	"github.com/fdbiondi/learning-tracker/internal/importer/masterdev"
 	"github.com/fdbiondi/learning-tracker/internal/nativehost"
 )
 
@@ -25,7 +26,7 @@ func (a *app) nativeHostCmd() *cobra.Command {
 			return nil
 		},
 		RunE: func(cmd *cobra.Command, args []string) error {
-			h := &nativehost.Handler{Cfg: a.cfg, CfgErr: a.cfgErr, Now: Now, Fetch: a.fetch()}
+			h := &nativehost.Handler{Cfg: a.cfg, CfgErr: a.cfgErr, Now: Now, Fetch: func(u string) (*masterdev.Result, error) { return a.fetch()(u, nil) }}
 			return nativehost.Serve(cmd.InOrStdin(), cmd.OutOrStdout(), h)
 		},
 	}

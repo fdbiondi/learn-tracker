@@ -101,6 +101,8 @@ func (m *Model) statusLine(w int) string {
 	switch {
 	case m.prompt != promptNone:
 		return m.input.View()
+	case m.busy && m.stage != 0:
+		return sBright.Render(fit(fmt.Sprintf("%s importando %s · %s…", m.spin.View(), m.label, m.stage), w))
 	case m.msg != "":
 		st := sBright
 		if m.msgErr {

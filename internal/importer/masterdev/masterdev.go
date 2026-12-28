@@ -48,6 +48,12 @@ func NormalizeURL(raw string) (slug, canonical string, err error) {
 
 // Fetch downloads and parses the public course page.
 func Fetch(rawURL string) (*Result, error) {
+	return FetchProgress(rawURL, nil)
+}
+
+// FetchProgress is Fetch that calls onLessons (if not nil) after the page
+// answered and before reading and parsing it.
+func FetchProgress(rawURL string, onLessons func()) (*Result, error) {
 	_, canonical, err := NormalizeURL(rawURL)
 	if err != nil {
 		return nil, err
@@ -65,6 +71,9 @@ func Fetch(rawURL string) (*Result, error) {
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("%s: HTTP %d", canonical, resp.StatusCode)
+	}
+	if onLessons != nil {
+		onLessons()
 	}
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 10<<20))
 	if err != nil {

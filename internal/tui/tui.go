@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/charmbracelet/bubbles/spinner"
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 
@@ -88,10 +89,28 @@ type Model struct {
 	msgErr bool
 	busy   bool
 
+	spin    spinner.Model
+	stage   importer.Stage // current stage of the import in progress (0 = none)
+	label   string
+	stageCh <-chan importer.Stage
+
 	w, h int
 }
 
 type tickMsg time.Time
+
+// stageMsg reports the stage of the import in progress.
+type stageMsg struct{ stage importer.Stage }
+
+// waitStage waits for the next stage; nothing once ch is closed.
+func waitStage(ch <-chan importer.Stage) tea.Cmd {
+	return func() tea.Msg {
+		if s, ok := <-ch; ok {
+			return stageMsg{s}
+		}
+		return nil
+	}
+}
 
 type addedMsg struct {
 	text string
@@ -112,7 +131,7 @@ func New(o Options) *Model {
 	}
 	in := textinput.New()
 	in.CharLimit = 300
-	m := &Model{o: o, input: in, w: 110, h: 34}
+	m := &Model{o: o, input: in, spin: spinner.New(spinner.WithSpinner(spinner.MiniDot)), w: 110, h: 34}
 	m.reload("")
 	m.resetLesson()
 	return m
@@ -243,8 +262,22 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tickMsg:
 		return m, tick()
+	case stageMsg:
+		if !m.busy {
+			return m, nil
+		}
+		m.stage = msg.stage
+		return m, waitStage(m.stageCh)
+	case spinner.TickMsg:
+		if !m.busy {
+			return m, nil
+		}
+		var cmd tea.Cmd
+		m.spin, cmd = m.spin.Update(msg)
+		return m, cmd
 	case addedMsg:
 		m.busy = false
+		m.stage = 0
 		if msg.err == nil {
 			m.tab, m.filter = tabCatalog, ""
 			m.reload(msg.slug)
@@ -546,16 +579,28 @@ func (m *Model) add(raw string) tea.Cmd {
 	m.busy = true
 	m.setMsg(nil, "importando %s…", label)
 	fetch, today, dir, failed, now := m.o.Fetch, m.today(), m.o.Store.Dir, m.o.Failed, m.o.Now
-	return func() tea.Msg {
-		n, res, err := importer.Prepare(dir, raw, "", today, fetch)
+	m.label = label
+	ch := make(chan importer.Stage, 4)
+	m.stageCh = ch
+	// Never block the import on a slow UI: drop the stage if the buffer is full.
+	p := func(s importer.Stage) {
+		select {
+		case ch <- s:
+		default:
+		}
+	}
+	work := func() tea.Msg {
+		defer close(ch)
+		n, res, err := importer.Prepare(dir, raw, "", today, fetch, p)
 		if err == nil {
-			err = core.Write(n)
+			err = importer.Save(n, p)
 		}
 		if err = failed.Track(raw, err, now()); err != nil {
 			return addedMsg{err: err}
 		}
 		return addedMsg{text: AddedText(n, res), slug: n.Slug()}
 	}
+	return tea.Batch(work, waitStage(ch), m.spin.Tick)
 }
 
 // AddedText is the status message after importing a course.

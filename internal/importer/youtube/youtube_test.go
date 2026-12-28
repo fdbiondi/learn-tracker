@@ -102,6 +102,43 @@ func TestParseErrors(t *testing.T) {
 	}
 }
 
+func TestFetchProgress(t *testing.T) {
+	var events []string
+	f := Fetcher{Bin: "/opt/yt-dlp", KeepLangs: []string{"es"}, Run: func(name string, args ...string) ([]byte, error) {
+		if slices.Contains(args, "--playlist-items") {
+			events = append(events, "lang")
+			return []byte(`{"entries":[{"language":"es"}]}`), nil
+		}
+		events = append(events, "main")
+		return fixture(t, "playlist.json"), nil
+	}}
+	n := 0
+	if _, err := f.FetchProgress("https://www.youtube.com/playlist?list=PLtest123456", func() {
+		n++
+		events = append(events, "lessons")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n != 1 || !slices.Equal(events, []string{"lang", "lessons", "main"}) {
+		t.Errorf("calls=%d events=%v", n, events)
+	}
+	// A nil callback is fine, for playlists and for videos.
+	if _, err := f.FetchProgress("https://www.youtube.com/playlist?list=PLtest123456", nil); err != nil {
+		t.Fatal(err)
+	}
+	events, n = nil, 0
+	f.Run = func(string, ...string) ([]byte, error) {
+		events = append(events, "main")
+		return fixture(t, "video.json"), nil
+	}
+	if _, err := f.FetchProgress("https://youtu.be/shortvid001", func() { n++; events = append(events, "lessons") }); err != nil {
+		t.Fatal(err)
+	}
+	if n != 1 || !slices.Equal(events, []string{"lessons", "main"}) {
+		t.Errorf("video: calls=%d events=%v", n, events)
+	}
+}
+
 func TestFetch(t *testing.T) {
 	var got []string
 	f := Fetcher{Bin: "/opt/yt-dlp", Run: func(name string, args ...string) ([]byte, error) {
