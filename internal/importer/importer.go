@@ -15,18 +15,56 @@ import (
 	"github.com/fdbiondi/learning-tracker/internal/importer/youtube"
 )
 
-// Func fetches a course by URL.
-type Func func(url string) (*core.Imported, error)
+// Stage is a step of adding a course.
+type Stage int
+
+const (
+	StageSource  Stage = iota + 1 // querying the source
+	StageLessons                  // reading the lessons
+	StageSaving                   // writing the note
+)
+
+// String is the user-facing name of the stage, without an ellipsis.
+func (s Stage) String() string {
+	switch s {
+	case StageSource:
+		return "consultando la fuente"
+	case StageLessons:
+		return "leyendo lecciones"
+	case StageSaving:
+		return "guardando"
+	}
+	return ""
+}
+
+// Progress receives the current stage; nil = no reporting.
+type Progress func(Stage)
+
+func (p Progress) report(s Stage) {
+	if p != nil {
+		p(s)
+	}
+}
+
+// Func fetches a course by URL, reporting StageLessons through p.
+type Func func(url string, p Progress) (*core.Imported, error)
 
 // New returns the fetcher for every source; yt is the configured YouTube
 // fetcher (yt-dlp path and title languages).
 func New(yt youtube.Fetcher) Func {
-	return func(raw string) (*core.Imported, error) {
+	return func(raw string, p Progress) (*core.Imported, error) {
+		onLessons := func() { p.report(StageLessons) }
 		if _, ok := core.ParseYouTube(raw); ok {
-			return yt.Fetch(raw)
+			return yt.FetchProgress(raw, onLessons)
 		}
-		return masterdev.Fetch(raw)
+		return masterdev.FetchProgress(raw, onLessons)
 	}
+}
+
+// Save writes the new note, reporting StageSaving first.
+func Save(n *core.Note, p Progress) error {
+	p.report(StageSaving)
+	return core.Write(n)
 }
 
 // Check validates a URL before fetching. slug is known only for master.dev
@@ -53,7 +91,7 @@ var ErrExists = errors.New("ya existe")
 // Prepare fetches the course and builds its note in dir, without writing
 // it. slug overrides the source's slug ("" = keep). It fails if the note
 // already exists.
-func Prepare(dir, raw, slug, today string, fetch Func) (*core.Note, *core.Imported, error) {
+func Prepare(dir, raw, slug, today string, fetch Func, p Progress) (*core.Note, *core.Imported, error) {
 	known, _, err := Check(raw)
 	if err != nil {
 		return nil, nil, err
@@ -75,7 +113,8 @@ func Prepare(dir, raw, slug, today string, fetch Func) (*core.Note, *core.Import
 			return nil, nil, err
 		}
 	}
-	res, err := fetch(raw)
+	p.report(StageSource)
+	res, err := fetch(raw, p)
 	if err != nil {
 		return nil, nil, err
 	}

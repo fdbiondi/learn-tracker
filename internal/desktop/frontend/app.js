@@ -511,9 +511,20 @@ function onPromptKey(/** @type {KeyboardEvent} */ e) {
     if (kind === 'add' && val) {
       say('importando…');
       S.busy = true;
+      const frames = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
+      let tick = 0;
+      const poll = setInterval(() => {
+        api()
+          .AddStage()
+          .then((/** @type {string} */ stage) => {
+            if (S.busy && stage) say(frames[tick++ % frames.length] + ' ' + stage + '…');
+          })
+          .catch(() => {});
+      }, 200);
       api()
         .Add(val)
         .then((/** @type {any} */ r) => {
+          clearInterval(poll);
           S.busy = false;
           if (r.ok) {
             S.tab = 'catalog';
@@ -522,6 +533,13 @@ function onPromptKey(/** @type {KeyboardEvent} */ e) {
           S.msg = r.msg;
           S.err = !r.ok;
           return load(r.slug);
+        })
+        .catch((/** @type {any} */ e) => {
+          clearInterval(poll);
+          S.busy = false;
+          S.msg = 'error: ' + (e?.message ?? e);
+          S.err = true;
+          render();
         });
     } else if (kind === 'search') renderTop();
   } else return;

@@ -40,6 +40,11 @@ type Options struct {
 type App struct {
 	o  Options
 	mu sync.Mutex
+
+	// stageMu guards stage; it is not mu because Add reports StageSaving
+	// while holding mu.
+	stageMu sync.Mutex
+	stage   importer.Stage
 }
 
 // New builds the App.
@@ -590,12 +595,27 @@ func (a *App) OpenObsidian(slug string) Result {
 	return Result{OK: true, Msg: "abriendo " + slug + " en Obsidian", Slug: slug}
 }
 
+func (a *App) setStage(s importer.Stage) {
+	a.stageMu.Lock()
+	a.stage = s
+	a.stageMu.Unlock()
+}
+
+// AddStage is the stage of the import in progress ("" = none); the page polls
+// it while Add runs.
+func (a *App) AddStage() string {
+	a.stageMu.Lock()
+	defer a.stageMu.Unlock()
+	return a.stage.String()
+}
+
 // Add imports a course (master.dev or YouTube) into the catalog.
 func (a *App) Add(raw string) Result {
-	n, res, err := importer.Prepare(a.o.Store.Dir, strings.TrimSpace(raw), "", a.today(), a.o.Fetch)
+	defer a.setStage(0)
+	n, res, err := importer.Prepare(a.o.Store.Dir, strings.TrimSpace(raw), "", a.today(), a.o.Fetch, a.setStage)
 	a.mu.Lock()
 	if err == nil {
-		err = core.Write(n)
+		err = importer.Save(n, a.setStage)
 	}
 	err = a.o.Failed.Track(raw, err, a.o.Now())
 	a.mu.Unlock()

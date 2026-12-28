@@ -49,6 +49,12 @@ type Fetcher struct {
 
 // Fetch imports the playlist or video of rawURL.
 func (f Fetcher) Fetch(rawURL string) (*core.Imported, error) {
+	return f.FetchProgress(rawURL, nil)
+}
+
+// FetchProgress is Fetch that calls onLessons (if not nil) once the source
+// was queried and before the main yt-dlp call that reads the lessons.
+func (f Fetcher) FetchProgress(rawURL string, onLessons func()) (*core.Imported, error) {
 	ref, ok := core.ParseYouTube(rawURL)
 	if !ok {
 		return nil, fmt.Errorf("no es una URL de playlist o video de YouTube: %s", rawURL)
@@ -70,8 +76,11 @@ func (f Fetcher) Fetch(rawURL string) (*core.Imported, error) {
 	var out []byte
 	var err error
 	if ref.List != "" {
-		out, err = f.fetchPlaylist(run, bin, append(args, "--flat-playlist"), url)
+		out, err = f.fetchPlaylist(run, bin, append(args, "--flat-playlist"), url, onLessons)
 	} else {
+		if onLessons != nil {
+			onLessons()
+		}
 		out, err = run(bin, append(args, "--no-playlist", url)...)
 	}
 	if err != nil {
@@ -83,8 +92,11 @@ func (f Fetcher) Fetch(rawURL string) (*core.Imported, error) {
 // fetchPlaylist runs yt-dlp with the playlist's language. Videos can declare
 // a code yt-dlp rejects as lang= (en-US): then it retries with the base
 // language (en) and last with f.Lang.
-func (f Fetcher) fetchPlaylist(run Runner, bin string, args []string, url string) ([]byte, error) {
+func (f Fetcher) fetchPlaylist(run Runner, bin string, args []string, url string, onLessons func()) ([]byte, error) {
 	lang := f.playlistLang(run, bin, url)
+	if onLessons != nil {
+		onLessons()
+	}
 	var out []byte
 	var err error
 	for _, l := range slices.Compact([]string{lang, baseLang(lang), f.Lang}) {
