@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Learning — inicio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-bottom:64px}
+body{margin:0;background:#f4f4f1}
+::selection{background:#ffd200;color:#14181c}
+*{scrollbar-color:#9ea5a9 #f4f4f1}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffd200;outline-offset:2px}
+.lt-tab{background:none;border:0;border-bottom:3px solid transparent;padding:17px 0 14px;cursor:pointer;font:500 15px Barlow;color:#5d656a;white-space:nowrap}
+.lt-tab:hover{color:#14181c}
+.lt-tab small{font-size:13px;margin-left:5px;color:#5d656a}
+.lt-key{display:inline-block;min-width:18px;text-align:center;border:1px solid #c4c6c0;border-radius:3px;padding:0 4px;margin-right:5px;font-weight:600;color:#14181c;background:#fff}
+.lt-btn{font:600 15px Barlow;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid #4a5358;background:transparent;color:#f4f4f1;cursor:pointer}
+.lt-btn:hover{border-color:#a9b1b5}
+.lt-go{background:#ffd200;border-color:#ffd200;color:#14181c;font-weight:700}
+.lt-go:hover{background:#ffdf4d;border-color:#ffdf4d}
+.lt-cv{flex:none;width:254px;padding:0;border:0;background:none;text-align:left;cursor:pointer;scroll-snap-align:start}
+.lt-art{display:flex;flex-direction:column;justify-content:space-between;position:relative;height:143px;box-sizing:border-box;padding:12px 14px 16px;border-radius:4px;background:#14181c;color:#f4f4f1;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.lt-cv:hover .lt-art{transform:translateY(-2px)}
+.lt-ct{font:700 26px/1.02 'Barlow Condensed';max-width:200px;text-wrap:balance}
+.lt-rk{position:absolute;right:12px;top:6px;font:700 52px/1 'Barlow Condensed';color:#7d868b}
+.lt-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:13px;color:#5d656a}
+.lt-meta b{color:#14181c;font-weight:600;white-space:nowrap}
+.lt-shelf{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 6px;margin:0 -4px;scroll-snap-type:x proximity}
+.lt-h2{margin:0 0 8px;font:700 22px 'Barlow Condensed';display:flex;gap:12px;align-items:baseline}
+.lt-h2 small{font:500 13px Barlow;color:#5d656a}
+.lt-rem td{padding:10px 0;border-bottom:1px solid #2d3439;color:#a9b1b5;font-size:14px}
+@media (prefers-reduced-motion: reduce){.lt-art{transition:none}.lt-cv:hover .lt-art{transform:none}}
+</style>
+</helmet>
+<div style="font-family: Barlow, sans-serif; font-size: 15px; line-height: 1.4; color: #14181c; background: #f4f4f1; min-height: 100vh; font-variant-numeric: tabular-nums; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; padding: 0 40px; border-bottom: 1px solid #d6d7d2">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 20px; letter-spacing: .06em"><span style="width: 14px; height: 14px; border-radius: 2px; background: #e2231a"></span>LEARNING</div>
+<nav aria-label="Listas" style="display: flex; gap: 24px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button class="lt-tab" onClick="{{t.pick}}" style="{{t.style}}" aria-current="{{t.current}}">{{t.label}}<small>{{t.count}}</small></button>
+</sc-for>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #5d656a">
+<span><span class="lt-key">↵</span>retomar</span><span><span class="lt-key">m</span>marcar hasta acá</span><span><span class="lt-key">← →</span>moverse</span><span><span class="lt-key">a</span>agregar URL</span><span><span class="lt-key">/</span>buscar</span></div>
+</header>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Próxima parada: Claude Code" style="margin: 18px 40px 0; background: #14181c; color: #f4f4f1; border-radius: 4px; padding: 22px 30px 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 56px; line-height: .95">Claude Code</h1>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px; color: #a9b1b5"><span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 3px; background: #e2231a; color: #fff">master.dev</span>Lydia Hallie · 4 capítulos · 16 lecciones · 3h51</div>
+<div style="margin-top: 14px; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 27px; color: #ffd200">L5 Permissions · desde 9:15</div>
+<div style="margin-top: 4px; font-size: 14px; color: #a9b1b5">Llegada estimada <b style="color: #f4f4f1; font-weight: 600">viernes 18 dic</b> · último sello hoy 21:40</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
+<button class="lt-btn lt-go" onClick="{{resume}}">Retomar ↵</button>
+<button class="lt-btn" onClick="{{markUpTo}}">Marcar hasta acá</button>
+<button class="lt-btn" onClick="{{markOne}}">Marcar una lección</button></div>
+</div>
+<table class="lt-rem" style="flex: 1 1 400px; max-width: 480px; border-collapse: collapse">
+<caption style="text-align: left; padding-bottom: 6px; font-size: 13px; color: #a9b1b5; caption-side: top">Lo que falta</caption>
+<tbody>
+<tr><td style="width: 92px; color: #f4f4f1; font-weight: 600">Lección</td><td>hasta el fin de L5 Permissions</td><td style="text-align: right; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 30px; line-height: 1; color: #ffd200">3:45</td></tr>
+<tr><td style="color: #f4f4f1; font-weight: 600">Capítulo</td><td>Permissions, Skills &amp; Hooks · 3 lecciones</td><td style="text-align: right; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 30px; line-height: 1; color: #f4f4f1">38:45</td></tr>
+<tr><td style="color: #f4f4f1; font-weight: 600">Curso</td><td>12 lecciones · 79% del tiempo</td><td style="text-align: right; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 30px; line-height: 1; color: #f4f4f1">3h03</td></tr>
+</tbody></table>
+</div>
+<div style="display: flex; gap: 3px; margin-top: 20px; align-items: center" role="img" aria-label="Lecciones: 4 vistas, la 5 en curso, 11 pendientes">
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="16">
+<span title="{{l.t}}" style="{{l.style}}"></span>
+</sc-for></div>
+<div style="display: flex; gap: 3px; margin-top: 8px; font-size: 12px; color: #a9b1b5">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<span style="{{s.style}}">{{s.label}}</span>
+</sc-for></div>
+<div style="margin-top: 8px; font-size: 13px; color: #d4d9db">{{boardStatus}}</div>
+</section>
+
+<div style="padding: 18px 40px 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-label="En curso"><h2 class="lt-h2">En curso <small>3 · faltan 16h13 en total</small></h2>
+<div class="lt-shelf"><sc-for list="{{rowCurso}}" as="c" hint-placeholder-count="3">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-ct">{{c.name}}</span><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #3a4247"><span style="{{c.bar}}"></span></span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div></section>
+
+<section aria-label="Mis deseos"><h2 class="lt-h2">Mis deseos <small>orden de salida · J / K mueve el seleccionado</small></h2>
+<div class="lt-shelf"><sc-for list="{{rowDeseos}}" as="c" hint-placeholder-count="5">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-rk">{{c.rank}}</span><span class="lt-ct">{{c.name}}</span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div></section>
+
+<section aria-label="Catálogo: Rust"><h2 class="lt-h2">Catálogo · Rust <small>4</small></h2>
+<div class="lt-shelf"><sc-for list="{{rowRust}}" as="c" hint-placeholder-count="4">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-ct">{{c.name}}</span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div></section>
+
+<section aria-label="Catálogo: arquitectura y backend"><h2 class="lt-h2">Catálogo · Arquitectura y backend <small>4</small></h2>
+<div class="lt-shelf"><sc-for list="{{rowBack}}" as="c" hint-placeholder-count="4">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-ct">{{c.name}}</span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div></section>
+
+<section aria-label="Catálogo: seguridad y redes"><h2 class="lt-h2">Catálogo · Seguridad y redes <small>3</small></h2>
+<div class="lt-shelf"><sc-for list="{{rowSec}}" as="c" hint-placeholder-count="3">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-ct">{{c.name}}</span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div></section>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 26px 40px 0">
+<h1 style="margin: 0 0 4px; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 34px">{{listTitle}}</h1>
+<p style="margin: 0 0 20px; color: #5d656a; font-size: 14px">{{listNote}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 22px 16px"><sc-for list="{{listItems}}" as="c" hint-placeholder-count="5">
+<button class="lt-cv" onClick="{{c.pick}}" aria-label="{{c.aria}}" data-sel="{{c.sel}}"><span class="lt-art" style="{{c.ring}}"><span style="{{c.tag}}">{{c.src}}</span><span class="lt-rk">{{c.rank}}</span><span class="lt-ct">{{c.name}}</span></span><span class="lt-meta"><span>{{c.a}}</span><b>{{c.b}}</b></span></button>
+</sc-for></div>
+</section>
+</sc-if>
+
+<p style="margin: 28px 40px 22px; font-size: 13px; color: #5d656a">Solo Claude Code es real. Los demás cursos, fechas y ritmo (5h20 por semana) son datos de ejemplo. Las portadas tipográficas son el reemplazo cuando el curso no trae imagen.</p>
+<footer style="margin-top: auto; position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding: 11px 40px; background: #f4f4f1; border-top: 1px solid #d6d7d2; font-size: 14px" aria-live="polite">
+<b style="font-family: 'Barlow Condensed'; font-weight: 700; font-size: 18px">{{selName}}</b><span style="color: #3c4246">{{selDetail}}</span><span style="margin-left: auto; color: #5d656a; font-size: 13px">Datos de ejemplo salvo Claude Code</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { view: 'inicio', row: 0, col: 0, status: 'Registro desde la extensión: 21:12–21:40 · L4 vista · L5 hasta 9:15',
+      wishes: [
+        ['Rust for TypeScript Devs','master.dev','Richard Feldman','6h00'],
+        ['Complete Intro to Linux','master.dev','Jem Young','7h00'],
+        ['Zero to Production in Rust','libro','13 capítulos','≈ 20h'],
+        ['Networking for Hackers','YouTube','22 videos','4h40'],
+        ['Complete Intro to Databases','master.dev','Brian Holt','8h00']] };
+    this.onKey = this.onKey.bind(this);
+  }
+  componentDidMount(){ document.addEventListener('keydown', this.onKey); }
+  componentWillUnmount(){ document.removeEventListener('keydown', this.onKey); }
+  rows(){
+    const s = this.state;
+    const dep = ['mar 03 feb','mar 24 feb','lun 16 mar','jue 09 abr','may'];
+    const curso = [
+      ['Claude Code','master.dev','L5 Permissions · 21%','faltan 3h03',21,'Lydia Hallie · lección 3:45 · capítulo 38:45 · curso 3h03 · llega vie 18 dic'],
+      ['Kubernetes','master.dev','L7 Pods · 22%','faltan 4h10',22,'lección 6:20 · capítulo 41:00 · curso 4h10 · llega jue 08 ene'],
+      ['Build your own Shell','codecrafters','etapa 8 de 20','≈ 9h',40,'práctica · etapa 8 de 20 · llega mar 20 ene']];
+    const deseos = s.wishes.map((w,i) => [w[0],w[1],w[2]+' · '+w[3],'sale '+dep[i],null,'deseo nº '+(i+1)+' · '+w[2]+' · '+w[3]+' · saldría '+dep[i]+' con tu ritmo', String(i+1)]);
+    const rust = [['Rust Fundamentals','master.dev','8h30','',null,'catálogo · d lo pasa a Mis deseos'],['Crust of Rust: Lifetimes','YouTube','1h30','',null,'catálogo · d lo pasa a Mis deseos'],['Rust for Rustaceans','libro','13 capítulos','',null,'catálogo · d lo pasa a Mis deseos'],['Build your own Redis','codecrafters','≈ 12h','',null,'catálogo · d lo pasa a Mis deseos']];
+    const back = [['Enterprise UI Dev','master.dev','5h30','',null,'catálogo · d lo pasa a Mis deseos'],['Designing Data-Intensive Apps','libro','12 capítulos','',null,'catálogo · d lo pasa a Mis deseos'],['Go for Professionals','master.dev','6h40','',null,'catálogo · d lo pasa a Mis deseos'],['Postgres internals','YouTube','14 videos','',null,'catálogo · d lo pasa a Mis deseos']];
+    const sec = [['Hacking with Kali','YouTube','18 videos','',null,'catálogo · d lo pasa a Mis deseos'],['Networking Fundamentals','master.dev','5h10','',null,'catálogo · d lo pasa a Mis deseos'],['Web Security','master.dev','4h20','',null,'catálogo · d lo pasa a Mis deseos']];
+    return [curso, deseos, rust, back, sec];
+  }
+  onKey(e){
+    const tg = e.target && e.target.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const s = this.state; const R = this.rows();
+    const k = e.key;
+    if (s.view !== 'inicio') {
+      const items = this.lists(R)[s.view][2]; const n = items.length;
+      if (k === 'ArrowRight') { this.select({ col: Math.min(n - 1, s.col + 1) }); e.preventDefault(); }
+      else if (k === 'ArrowLeft') { this.select({ col: Math.max(0, s.col - 1) }); e.preventDefault(); }
+      else if ((k === 'J' || k === 'j' || k === 'K' || k === 'k') && s.view === 'deseos') this.moveWish(k);
+      else if (k === 'Enter' && s.view === 'curso') this.resume();
+      return;
+    }
+    const clampCol = (r,c) => Math.max(0, Math.min(c, R[r].length - 1));
+    if (k === 'ArrowRight') { this.select({ col: clampCol(s.row, s.col + 1) }); e.preventDefault(); }
+    else if (k === 'ArrowLeft') { this.select({ col: clampCol(s.row, s.col - 1) }); e.preventDefault(); }
+    else if (k === 'ArrowDown') { const r = Math.min(R.length - 1, s.row + 1); this.select({ row: r, col: clampCol(r, s.col) }); e.preventDefault(); }
+    else if (k === 'ArrowUp') { const r = Math.max(0, s.row - 1); this.select({ row: r, col: clampCol(r, s.col) }); e.preventDefault(); }
+    else if ((k === 'J' || k === 'j' || k === 'K' || k === 'k') && s.row === 1) this.moveWish(k);
+    else if (k === 'Enter') { this.resume(); }
+    else if (k === 'm') { this.setState({ status: 'Marcar hasta acá: L5 Permissions · minuto 9:15 (o -3:45). Se guarda en claude-code.md' }); }
+  }
+  select(o){ this.setState(o); requestAnimationFrame(() => { const el = document.querySelector('[data-sel="1"]'); if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
+  moveWish(k){
+    const s = this.state; const d = (k === 'J' || k === 'j') ? 1 : -1; const to = s.col + d;
+    if (to < 0 || to >= s.wishes.length) return;
+    const w = s.wishes.slice(); const tmp = w[s.col]; w[s.col] = w[to]; w[to] = tmp;
+    this.select({ wishes: w, col: to, status: tmp[0] + ' pasa al puesto ' + (to + 1) + ' de Mis deseos' });
+  }
+  lists(R){
+    return {
+      curso: ['En curso', 'Los que estás haciendo ahora. ↵ retoma el seleccionado.', R[0]],
+      deseos: ['Mis deseos', 'Orden de salida: las fechas salen de tu ritmo de las últimas 4 semanas. J / K mueve el seleccionado.', R[1]],
+      catalogo: ['Catálogo', 'Todo lo que podrías hacer, sin compromiso. d pasa un curso a Mis deseos.', R[2].concat(R[3], R[4])],
+      terminados: ['Terminados', 'Nada se borra: cada curso guarda sus sesiones.', [['Complete Intro to React','master.dev','42 / 42 lecciones','15 nov',null,'terminado el 15 nov · 8h12'],['Rustlings','local','94 / 94','30 oct',null,'terminado el 30 oct'],['Git In-depth','master.dev','28 / 28 lecciones','12 oct',null,'terminado el 12 oct · 4h50']]],
+      abandonados: ['Abandonados', 'Quedan con su avance; se pueden retomar.', [['Intro to Scala','local','6 / 30 lecciones','ago',null,'abandonado en agosto en la lección 6']]] };
+  }
+  resume(){ this.setState({ status: 'Abriendo L5 Permissions en master.dev desde 9:15 · registro de sesión activo' }); }
+  renderVals() {
+    const s = this.state; const R = this.rows();
+    const TABS = [['inicio','Inicio',''],['curso','En curso','3'],['deseos','Mis deseos','5'],['catalogo','Catálogo','14'],['terminados','Terminados','9'],['abandonados','Abandonados','1']];
+    const tabs = TABS.map(([id,label,count]) => ({ label, count, current: s.view===id ? 'page' : 'false',
+      pick: () => this.setState({ view: id, row: 0, col: 0 }),
+      style: s.view===id ? 'color:#14181c;font-weight:600;border-bottom-color:#ffd200' : '' }));
+    const tag = src => 'align-self:flex-start;font-size:11px;font-weight:600;padding:1px 7px;border-radius:3px;' + (src==='master.dev' ? 'background:#e2231a;color:#fff' : 'background:#e4e4de;color:#14181c');
+    const card = (r, ri, ci, sel) => ({ name: r[0], src: r[1], a: r[2], b: r[3], rank: r[6] || '', tag: tag(r[1]),
+      aria: r[0] + ', ' + r[1] + ', ' + r[2] + (r[3] ? ', ' + r[3] : ''),
+      bar: r[4] == null ? 'display:none' : 'display:block;height:100%;width:' + r[4] + '%;background:#ffd200',
+      ring: sel ? 'outline:2px solid #ffd200;outline-offset:3px' : '', sel: sel ? '1' : '0',
+      pick: () => this.setState({ row: ri, col: ci }) });
+    const home = s.view === 'inicio';
+    const mkRow = ri => R[ri].map((r,ci) => card(r, ri, ci, home && s.row===ri && s.col===ci));
+    const L = [[7,'Introduction'],[9,'Setup'],[12,'Context y CLAUDE.md'],[11,'Slash commands'],[13,'Permissions'],[17,'Skills'],[18,'Hooks'],[15,'Plugins'],[13,'Claude Desktop'],[14,'Subagents'],[16,'MCP'],[19,'Proyecto I'],[22,'Proyecto II'],[21,'Proyecto III'],[15,'Review'],[9,'Cierre']];
+    const lessons = L.map(([m,t],i) => { const st = i<4?'d':i===4?'c':'p';
+      const bg = st==='d' ? '#f4f4f1' : st==='c' ? 'linear-gradient(90deg,#ffd200 71%,#3a4247 71%)' : '#3a4247';
+      return { t: 'L'+(i+1)+' '+t+' · '+m+' min' + (st==='d'?' · vista':st==='c'?' · desde 9:15, faltan 3:45':''), style: 'flex:'+m+' 1 0;height:'+(st==='c'?14:8)+'px;border-radius:2px;background:'+bg }; });
+    const sections = [[16,'Introduction'],[71,'Permissions, Skills & Hooks · faltan 38:45'],[28,'Plugins · 28m'],[116,'Wrapping Up · 1h56']].map(([m,l]) => ({ label: l, style: 'flex:'+m+' 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-top:1px solid #4a5358;padding-top:6px' }));
+    let selName = '', selDetail = '';
+    if (home) { const r = R[s.row][s.col]; selName = r[0]; selDetail = r[5]; }
+    const LISTS = this.lists(R);
+    const lst = LISTS[s.view];
+    return { tabs, lessons, sections, isHome: home, isList: !home,
+      rowCurso: mkRow(0), rowDeseos: mkRow(1), rowRust: mkRow(2), rowBack: mkRow(3), rowSec: mkRow(4),
+      listTitle: lst ? lst[0] : '', listNote: lst ? lst[1] : '', listItems: lst ? lst[2].map((r,ci) => Object.assign(card(r, 0, ci, s.col===ci), { pick: () => this.setState({ col: ci }) })) : [],
+      boardStatus: s.status, selName: home ? selName : (lst && lst[2][s.col] ? lst[2][s.col][0] : ''), selDetail: home ? selDetail : (lst && lst[2][s.col] ? lst[2][s.col][5] : ''),
+      resume: () => this.resume(),
+      markUpTo: () => this.setState({ status: 'Marcar hasta acá: L5 Permissions · minuto 9:15 (o -3:45). Se guarda en claude-code.md' }),
+      markOne: () => this.setState({ status: 'Marcar una lección: elegí cualquier lección, aunque no sea la siguiente (progreso suelto)' }) };
+  }
+}
+</script>
+</body>
+</html>

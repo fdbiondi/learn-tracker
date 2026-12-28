@@ -1,0 +1,57 @@
+/* "Tablero de salidas" (docs/design/DESIGN.md). Barlow if installed, else system sans. */
+:root {
+  --ground: #f4f4f1; --board: #14181c; --yellow: #ffd200; --yellow-soft: #fff6c7; --red: #e2231a;
+  --ink: #14181c; --ink-2: #5d656a; --on-board-2: #a9b1b5; --rule: #d6d7d2; --rule-key: #c4c6c0; --stroke-board: #4a5358;
+  --ui: Barlow, system-ui, sans-serif; --cond: "Barlow Condensed", Barlow, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 380px; max-height: 600px; display: flex; flex-direction: column; background: var(--ground); color: var(--ink);
+  font: 14px/1.4 var(--ui); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.board { background: var(--board); color: var(--ground); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; font: 700 14px var(--cond); letter-spacing: .06em; }
+.mark { width: 12px; height: 12px; border-radius: 2px; background: var(--red); }
+.source { margin-left: auto; font: 500 13px var(--ui); letter-spacing: 0; color: var(--on-board-2); }
+.course-title { font: 700 24px/1 var(--cond); }
+.toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ground); font-weight: 600; font-size: 15px; text-align: left; }
+.track { width: 40px; height: 22px; border-radius: 11px; flex: none; position: relative; background: var(--stroke-board); }
+.knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--board); }
+.toggle[aria-pressed="true"] .track { background: var(--yellow); }
+.toggle[aria-pressed="true"] .knob { left: 21px; }
+.toggle-text { display: flex; flex-direction: column; }
+.sub { font-weight: 400; font-size: 13px; color: var(--on-board-2); }
+
+.notice { margin: 14px 16px 0; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 4px; background: var(--yellow-soft); display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; }
+.btn { font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--ink); background: transparent; }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn.primary { font-weight: 700; font-size: 15px; min-height: 46px; border: 0; background: var(--yellow); }
+.btn.primary:hover:not(:disabled) { background: #ffdf4d; }
+
+.label { padding: 16px 16px 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.lessons { margin: 8px 16px 0; border-top: 1px solid var(--rule); max-height: 252px; overflow-y: auto; }
+.chapter { padding: 8px 6px 4px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.lesson { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 6px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; font-weight: 500; text-align: left; }
+.lesson .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid var(--ink); }
+.lesson .name { flex: 1; }
+.lesson .dur { color: var(--ink-2); }
+.lesson.watched { color: var(--ink-2); text-decoration: line-through; }
+.lesson.watched .dot { background: var(--ink); }
+.lesson.started .dot { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.lesson[aria-checked="true"] { background: var(--yellow-soft); font-weight: 700; }
+.lesson[aria-checked="true"] .dot { background: var(--yellow); }
+
+.minute { margin: 14px 16px 0; display: flex; align-items: center; gap: 10px; }
+.minute label { flex: 1; }
+.minute input { width: 110px; font: 600 16px var(--ui); text-align: center; padding: 8px; border: 1px solid var(--rule-key); border-radius: 4px; background: #fff; color: var(--ink); }
+
+footer { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.msg:empty { display: none; }
+.msg { font-size: 13px; }
+.msg.error { color: var(--red); font-weight: 600; }
+.path { font-size: 12px; color: var(--ink-2); }

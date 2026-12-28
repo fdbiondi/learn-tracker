@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:23:35.754825+00:00",
+  "title": "Design System: Learning Tracker",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Platform Ground",
+        "canonical": "#f4f4f1",
+        "tonalRamp": [
+          "#3d3d3c",
+          "#7a7a78",
+          "#b7b7b5",
+          "#f4f4f1",
+          "#f7f7f4",
+          "#fafaf8",
+          "#fcfcfc",
+          "#fefefe"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board Black",
+        "canonical": "#14181c",
+        "tonalRamp": [
+          "#050607",
+          "#0a0c0e",
+          "#0f1215",
+          "#14181c",
+          "#4f5255",
+          "#8a8c8e",
+          "#c4c5c6",
+          "#e8e8e8"
+        ]
+      },
+      "signal-yellow": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffd200",
+        "tonalRamp": [
+          "#403400",
+          "#806900",
+          "#bf9e00",
+          "#ffd200",
+          "#ffdd40",
+          "#ffe880",
+          "#fff4bf",
+          "#fffae6"
+        ]
+      },
+      "signal-yellow-hover": {
+        "role": "primary",
+        "displayName": "Signal Yellow (hover)",
+        "canonical": "#ffdf4d",
+        "tonalRamp": [
+          "#403813",
+          "#807026",
+          "#bfa73a",
+          "#ffdf4d",
+          "#ffe77a",
+          "#ffefa6",
+          "#fff7d2",
+          "#fffced"
+        ]
+      },
+      "rail-red": {
+        "role": "secondary",
+        "displayName": "Rail Red",
+        "canonical": "#e2231a",
+        "tonalRamp": [
+          "#380906",
+          "#71120d",
+          "#aa1a14",
+          "#e2231a",
+          "#e95a53",
+          "#f0918c",
+          "#f8c8c6",
+          "#fce9e8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181c",
+        "tonalRamp": [
+          "#050607",
+          "#0a0c0e",
+          "#0f1215",
+          "#14181c",
+          "#4f5255",
+          "#8a8c8e",
+          "#c4c5c6",
+          "#e8e8e8"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Platform Grey",
+        "canonical": "#5d656a",
+        "tonalRamp": [
+          "#17191a",
+          "#2e3235",
+          "#464c50",
+          "#5d656a",
+          "#868c8f",
+          "#aeb2b4",
+          "#d6d8da",
+          "#eff0f0"
+        ]
+      },
+      "ink-detail": {
+        "role": "neutral",
+        "displayName": "Detail Ink",
+        "canonical": "#3c4246",
+        "tonalRamp": [
+          "#0f1012",
+          "#1e2123",
+          "#2d3234",
+          "#3c4246",
+          "#6d7174",
+          "#9ea0a2",
+          "#ced0d1",
+          "#ececec"
+        ]
+      },
+      "on-board": {
+        "role": "neutral",
+        "displayName": "On Board",
+        "canonical": "#f4f4f1",
+        "tonalRamp": [
+          "#3d3d3c",
+          "#7a7a78",
+          "#b7b7b5",
+          "#f4f4f1",
+          "#f7f7f4",
+          "#fafaf8",
+          "#fcfcfc",
+          "#fefefe"
+        ]
+      },
+      "on-board-secondary": {
+        "role": "neutral",
+        "displayName": "Board Grey",
+        "canonical": "#a9b1b5",
+        "tonalRamp": [
+          "#2a2c2d",
+          "#54585a",
+          "#7f8588",
+          "#a9b1b5",
+          "#bec4c8",
+          "#d4d8da",
+          "#eaecec",
+          "#f6f7f8"
+        ]
+      },
+      "on-board-status": {
+        "role": "neutral",
+        "displayName": "Board Status",
+        "canonical": "#d4d9db",
+        "tonalRamp": [
+          "#353637",
+          "#6a6c6e",
+          "#9fa3a4",
+          "#d4d9db",
+          "#dfe2e4",
+          "#eaeced",
+          "#f4f6f6",
+          "#fbfbfb"
+        ]
+      },
+      "rank-numeral": {
+        "role": "neutral",
+        "displayName": "Rank Grey",
+        "canonical": "#7d868b",
+        "tonalRamp": [
+          "#1f2223",
+          "#3e4346",
+          "#5e6468",
+          "#7d868b",
+          "#9ea4a8",
+          "#bec2c5",
+          "#dee1e2",
+          "#f2f3f3"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Light Rule",
+        "canonical": "#d6d7d2",
+        "tonalRamp": [
+          "#363634",
+          "#6b6c69",
+          "#a0a19e",
+          "#d6d7d2",
+          "#e0e1dd",
+          "#eaebe8",
+          "#f5f5f4",
+          "#fbfbfa"
+        ]
+      },
+      "rule-key": {
+        "role": "neutral",
+        "displayName": "Key Rule",
+        "canonical": "#c4c6c0",
+        "tonalRamp": [
+          "#313230",
+          "#626360",
+          "#939490",
+          "#c4c6c0",
+          "#d3d4d0",
+          "#e2e2e0",
+          "#f0f1ef",
+          "#f9f9f9"
+        ]
+      },
+      "rule-board": {
+        "role": "neutral",
+        "displayName": "Board Rule",
+        "canonical": "#2d3439",
+        "tonalRamp": [
+          "#0b0d0e",
+          "#161a1c",
+          "#22272b",
+          "#2d3439",
+          "#62676a",
+          "#969a9c",
+          "#caccce",
+          "#eaebeb"
+        ]
+      },
+      "track-pending": {
+        "role": "neutral",
+        "displayName": "Track Grey",
+        "canonical": "#3a4247",
+        "tonalRamp": [
+          "#0e1012",
+          "#1d2124",
+          "#2c3235",
+          "#3a4247",
+          "#6b7175",
+          "#9ca0a3",
+          "#ced0d1",
+          "#ebeced"
+        ]
+      },
+      "stroke-board": {
+        "role": "neutral",
+        "displayName": "Board Stroke",
+        "canonical": "#4a5358",
+        "tonalRamp": [
+          "#121516",
+          "#252a2c",
+          "#383e42",
+          "#4a5358",
+          "#777e82",
+          "#a4a9ac",
+          "#d2d4d5",
+          "#edeeee"
+        ]
+      },
+      "tag-neutral": {
+        "role": "neutral",
+        "displayName": "Neutral Tag",
+        "canonical": "#e4e4de",
+        "tonalRamp": [
+          "#393938",
+          "#72726f",
+          "#ababa6",
+          "#e4e4de",
+          "#ebebe6",
+          "#f2f2ee",
+          "#f8f8f7",
+          "#fcfcfc"
+        ]
+      },
+      "scrollbar": {
+        "role": "neutral",
+        "displayName": "Scrollbar",
+        "canonical": "#9ea5a9",
+        "tonalRamp": [
+          "#28292a",
+          "#4f5254",
+          "#767c7f",
+          "#9ea5a9",
+          "#b6bcbe",
+          "#ced2d4",
+          "#e7e8ea",
+          "#f5f6f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Resumed course title on the resume board."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "List tab page titles."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Remaining time (lesson, chapter, course)."
+      },
+      "now-line": {
+        "displayName": "Now line",
+        "purpose": "Current lesson and minute, in signal yellow."
+      },
+      "cover-title": {
+        "displayName": "Cover title",
+        "purpose": "Course names on covers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Shelf headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI text and buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, key hints, meta lines."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Source tags."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "TUI only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "cover-lift",
+        "value": "transform .18s cubic-bezier(.16,1,.3,1)",
+        "purpose": "2px lift of a cover on hover; none under prefers-reduced-motion."
+      }
+    ],
+    "focus": [
+      {
+        "name": "signal-focus",
+        "value": "outline:2px solid #ffd200;outline-offset:2px",
+        "purpose": "Every focusable element; selected cover uses 3px offset."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-split",
+        "value": "~1000px",
+        "purpose": "Resume column and remaining table sit side by side from here (flex bases 380px + 400px)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Retomar: the one yellow action, resumes the current lesson.",
+      "html": "<button class=\"ds-btn-go\">Retomar ↵</button>",
+      "css": ".ds-btn-go{font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid #ffd200;background:#ffd200;color:#14181c;cursor:pointer}.ds-btn-go:hover{background:#ffdf4d;border-color:#ffdf4d}.ds-btn-go:focus-visible{outline:2px solid #ffd200;outline-offset:2px}"
+    },
+    {
+      "name": "Board Ghost Button",
+      "kind": "button",
+      "refersTo": "button-board",
+      "description": "Secondary actions on a black board (Marcar hasta acá, Marcar una lección).",
+      "html": "<div class=\"ds-board-bg\"><button class=\"ds-btn-ghost\">Marcar hasta acá</button></div>",
+      "css": ".ds-board-bg{background:#14181c;padding:16px;border-radius:4px;display:inline-block}.ds-btn-ghost{font-family:'Barlow',sans-serif;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid #4a5358;background:transparent;color:#f4f4f1;cursor:pointer}.ds-btn-ghost:hover{border-color:#a9b1b5}.ds-btn-ghost:focus-visible{outline:2px solid #ffd200;outline-offset:2px}"
+    },
+    {
+      "name": "List Tabs",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Top bar list tabs with counts; current tab underlined in signal yellow.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab-on\">Inicio</button><button class=\"ds-tab\">En curso<small>3</small></button><button class=\"ds-tab\">Mis deseos<small>5</small></button></nav>",
+      "css": ".ds-tabs{display:flex;gap:24px;background:#f4f4f1;padding:0 16px;border-bottom:1px solid #d6d7d2}.ds-tab{font-family:'Barlow',sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:17px 0 14px;font-weight:500;font-size:15px;color:#5d656a;cursor:pointer}.ds-tab small{font-size:13px;margin-left:5px}.ds-tab:hover{color:#14181c}.ds-tab-on{color:#14181c;font-weight:600;border-bottom-color:#ffd200}.ds-tab:focus-visible{outline:2px solid #ffd200;outline-offset:2px}"
+    },
+    {
+      "name": "Key Cap Hint",
+      "kind": "chip",
+      "refersTo": "key-cap",
+      "description": "Shortcut printed next to its action.",
+      "html": "<span class=\"ds-hint\"><span class=\"ds-key\">m</span>marcar hasta acá</span>",
+      "css": ".ds-hint{font-family:'Barlow',sans-serif;font-size:13px;color:#5d656a}.ds-key{display:inline-block;min-width:18px;text-align:center;border:1px solid #c4c6c0;border-radius:3px;padding:0 4px;margin-right:5px;font-weight:600;color:#14181c;background:#fff}"
+    },
+    {
+      "name": "Source Tags",
+      "kind": "chip",
+      "refersTo": "tag-master",
+      "description": "master.dev in rail red; every other source neutral.",
+      "html": "<span class=\"ds-tag ds-tag-md\">master.dev</span> <span class=\"ds-tag\">YouTube</span>",
+      "css": ".ds-tag{font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;padding:1px 7px;border-radius:3px;background:#e4e4de;color:#14181c}.ds-tag-md{background:#e2231a;color:#fff}"
+    },
+    {
+      "name": "Course Cover",
+      "kind": "card",
+      "refersTo": "cover",
+      "description": "Typographic fallback cover: board, source tag, condensed title, progress rail; meta line below.",
+      "html": "<button class=\"ds-cv\"><span class=\"ds-art\"><span class=\"ds-tag ds-tag-md\">master.dev</span><span class=\"ds-ct\">Claude Code</span><span class=\"ds-rail\"><span style=\"width:21%\"></span></span></span><span class=\"ds-meta\"><span>L5 Permissions · 21%</span><b>faltan 3h03</b></span></button>",
+      "css": ".ds-cv{width:254px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font-family:'Barlow',sans-serif;}.ds-art{display:flex;flex-direction:column;justify-content:space-between;position:relative;height:143px;box-sizing:border-box;padding:12px 14px 16px;border-radius:4px;background:#14181c;color:#f4f4f1;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1)}.ds-cv:hover .ds-art{transform:translateY(-2px)}.ds-cv:focus-visible .ds-art{outline:2px solid #ffd200;outline-offset:3px}.ds-tag{align-self:flex-start;font-size:11px;font-weight:600;padding:1px 7px;border-radius:3px;background:#e2231a;color:#fff}.ds-ct{font:700 26px/1.02 'Barlow Condensed',sans-serif}.ds-rail{position:absolute;left:0;right:0;bottom:0;height:5px;background:#3a4247}.ds-rail span{display:block;height:100%;background:#ffd200}.ds-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:13px;color:#5d656a;font-variant-numeric:tabular-nums}.ds-meta b{color:#14181c;font-weight:600}"
+    },
+    {
+      "name": "Lesson Stop-line",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature: one segment per lesson sized by duration; done, current (partial yellow) and pending.",
+      "html": "<div class=\"ds-line\"><span style=\"flex:7 1 0\" class=\"d\"></span><span style=\"flex:9 1 0\" class=\"d\"></span><span style=\"flex:13 1 0\" class=\"c\"></span><span style=\"flex:17 1 0\"></span><span style=\"flex:18 1 0\"></span></div>",
+      "css": ".ds-line{display:flex;gap:3px;align-items:center;background:#14181c;padding:16px;border-radius:4px;width:360px}.ds-line span{height:8px;border-radius:2px;background:#3a4247}.ds-line .d{background:#f4f4f1}.ds-line .c{height:14px;background:linear-gradient(90deg,#ffd200 71%,#3a4247 71%)}"
+    },
+    {
+      "name": "Remaining Table",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature: Lección / Capítulo / Curso with tabular condensed figures; lesson figure in yellow.",
+      "html": "<table class=\"ds-rem\"><tr><td class=\"k\">Lección</td><td>hasta el fin de L5</td><td class=\"n y\">3:45</td></tr><tr><td class=\"k\">Curso</td><td>12 lecciones</td><td class=\"n\">3h03</td></tr></table>",
+      "css": ".ds-rem{background:#14181c;border-collapse:collapse;font-family:'Barlow',sans-serif;font-variant-numeric:tabular-nums;width:380px}.ds-rem td{padding:10px 12px;border-bottom:1px solid #2d3439;color:#a9b1b5;font-size:14px}.ds-rem .k{color:#f4f4f1;font-weight:600}.ds-rem .n{text-align:right;font:600 30px/1 'Barlow Condensed',sans-serif;color:#f4f4f1}.ds-rem .y{color:#ffd200}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tablero de salidas (the departure board)",
+    "overview": "What to study next reads like a Swiss railway timetable. The course in progress is the next stop; the wishlist is a list of departures whose dates come from the user's own weekly pace; every lesson is a station on a line. The system borrows the signage world wholesale: a pale platform ground, black departure boards, one signal yellow that always means \"now\", and condensed lettering that reads at a glance.\n\nDensity is low and the voice is factual. Numbers carry the interface (minutes left, departure dates, lesson counts), so they are always tabular and always the largest thing in their row. Nothing is gamified: no streaks, badges or celebrations. Everything is reachable from the keyboard, and the keys are printed on screen as key caps.\n\nThe world refuses the generic SaaS dashboard of progress cards and rounded shadows. Surfaces are flat; structure comes from 1px rules, black boards and type scale.",
+    "keyCharacteristics": [
+      "Pale ground, black boards, one signal yellow for \"now\".",
+      "Barlow Condensed for names and figures, Barlow for UI text, tabular numerals everywhere.",
+      "Flat: 1px rules, 4px radii, no shadows.",
+      "The lesson stop-line: lesson length proportional to duration, sections as named stretches.",
+      "Keyboard first, with visible key caps."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Yellow means \"now\" and nothing else. If an element is not the current lesson, the current focus or the primary resume action, it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is The Brand Rule",
+        "body": "Rail red appears only on the app mark and the master.dev tag.",
+        "section": "colors"
+      },
+      {
+        "name": "The Timetable Figures Rule",
+        "body": "Every number is tabular (`font-variant-numeric: tabular-nums`) so minutes and dates line up down a column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Signage Is Flat Rule",
+        "body": "Boards are painted, not raised. Separation is a rule line or a tone change, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep yellow for \"now\": current lesson, focus, the primary resume action.",
+      "**Do** set every number in tabular figures and give remaining time the largest type in its row.",
+      "**Do** print the keyboard shortcut next to the action it triggers, as a key cap.",
+      "**Do** keep nothing hidden: done lessons stay visible on the stop-line, dropped courses keep their progress.",
+      "**Do** label synthetic demo data on screen."
+    ],
+    "donts": [
+      "**Don't** add shadows, glows or raised cards; the world is flat signage.",
+      "**Don't** use rail red for status, warnings or errors.",
+      "**Don't** gamify: no streaks, badges, confetti or progress rings.",
+      "**Don't** put a label above a heading (eyebrow); the source tag and meta line go under the course title.",
+      "**Don't** use #6b7378 for text on the light ground (fails AA); use platform grey (#5d656a)."
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Learning — estándar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font:14px/1.5 system-ui,sans-serif;color:#111827;background:#fff;display:grid;grid-template-columns:230px 1fr 420px}
+aside{background:#f7f7f8;border-right:1px solid #e5e7eb;padding:18px 12px}
+aside h1{font-size:14px;margin:0 8px 16px}
+aside a{display:flex;justify-content:space-between;padding:6px 8px;border-radius:6px;color:#374151;text-decoration:none}
+aside a.on{background:#e8e9fb;color:#3b44b5;font-weight:600}
+main{padding:22px 24px;border-right:1px solid #e5e7eb}
+h2{font-size:18px;margin-bottom:14px}
+.it{display:grid;grid-template-columns:1fr 160px 50px;gap:12px;align-items:center;padding:12px 10px;border-radius:8px}
+.it.sel{background:#f3f4ff}
+.it small{color:#6b7280;display:block}
+.b{height:6px;background:#e5e7eb;border-radius:99px}.b i{display:block;height:6px;border-radius:99px;background:#5e6ad2}
+section{padding:22px 24px}
+section h3{font-size:18px}
+li{list-style:none;padding:8px 0;border-bottom:1px solid #f0f0f2;display:flex;justify-content:space-between}
+li.d{color:#9ca3af;text-decoration:line-through}
+li.c{color:#3b44b5;font-weight:600}
+button{background:#5e6ad2;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:600 13px system-ui;margin:12px 0}
+</style></head><body>
+<aside><h1>Learning</h1><a class="on" href="#">En curso <span>2</span></a><a href="#">Mis deseos <span>5</span></a><a href="#">Catálogo <span>14</span></a><a href="#">Terminados <span>9</span></a></aside>
+<main><h2>En curso</h2>
+<div class="it sel"><div><b>Claude Code</b><small>master.dev · Lydia Hallie</small></div><div class="b"><i style="width:28%"></i></div><span>28%</span></div>
+<div class="it"><div><b>Kubernetes</b><small>master.dev</small></div><div class="b"><i style="width:22%"></i></div><span>22%</span></div>
+<div class="it"><div><b>Build your own Shell</b><small>codecrafters</small></div><div class="b"><i style="width:40%"></i></div><span>40%</span></div>
+<h2 style="margin-top:26px">Mis deseos</h2>
+<div class="it"><div><b>Rust for TypeScript Devs</b><small>master.dev · 6h</small></div></div>
+<div class="it"><div><b>Complete Intro to Linux</b><small>master.dev · 7h</small></div></div>
+</main>
+<section><h3>Claude Code</h3><p style="color:#6b7280">L5 Permissions · 3:45</p><button>Retomar</button>
+<ul><li class="d">Introduction <span>4m</span></li><li class="d">Setup <span>6m</span></li><li class="d">Context <span>9m</span></li><li class="d">Slash commands <span>8m</span></li><li class="c">Permissions <span>12m</span></li><li>Skills <span>11m</span></li><li>Hooks <span>15m</span></li><li>Subagents <span>10m</span></li></ul></section>
+</body></html>

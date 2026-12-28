@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Learning — Billetera de pasajes</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font:14px/1.45 "Work Sans",sans-serif;color:#1c2b55;background:#eef0f4;display:grid;grid-template-columns:220px 1fr}
+.c{font-family:"Courier Prime",monospace;color:#5a3f8f;font-variant-numeric:tabular-nums}
+aside{background:#1c2b55;color:#dfe4f0;padding:22px 14px;display:flex;flex-direction:column;gap:2px}
+aside h1{font-size:15px;font-weight:700;letter-spacing:.14em;margin:0 10px 20px}
+aside a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:3px;color:#c4cbe0;text-decoration:none}
+aside a.on{background:#fff;color:#1c2b55;font-weight:600}
+main{padding:26px 32px;display:flex;flex-direction:column;gap:20px}
+h2{font-size:22px}
+.wallet{background:#fff;border:1px solid #c9cfdd;border-radius:4px}
+.wh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px dashed #9aa4c0}
+.wh .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c8202f;font-weight:700}
+.wh h3{font-size:22px}
+button{font:600 14px "Work Sans";padding:9px 14px;border-radius:3px;border:1px solid #1c2b55;background:#1c2b55;color:#fff}
+button.g{background:#fff;color:#1c2b55}
+.coupons{display:grid;grid-template-columns:repeat(8,1fr);gap:0;padding:0}
+.cp{padding:12px 12px 14px;border-right:1px dashed #c9cfdd;border-bottom:1px dashed #c9cfdd;min-height:96px;position:relative}
+.cp .n{font-size:11px;letter-spacing:.12em;color:#6c7799;text-transform:uppercase}
+.cp b{display:block;font-size:13px;margin:4px 0 6px;line-height:1.25}
+.cp.used{background:#f5f6fa;color:#8a93ad}
+.cp.used::after{content:"USADO";position:absolute;right:8px;bottom:8px;font:700 11px "Courier Prime";color:#5a3f8f;border:1.5px solid #5a3f8f;padding:1px 4px;transform:rotate(-6deg)}
+.cp.now{outline:2px solid #c8202f;outline-offset:-2px}
+.cp.now::after{content:"3:45";position:absolute;right:8px;bottom:8px;font:700 12px "Courier Prime";color:#c8202f}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tk{background:#fff;border:1px solid #c9cfdd;border-radius:4px;padding:14px 16px}
+.tk .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6c7799;font-weight:700}
+.tk b{display:block;font-size:16px;margin:4px 0}
+.syn{font-size:11px;color:#6c7799}
+</style></head><body>
+<aside><h1>LEARNING</h1><a class="on" href="#">En curso <span>2</span></a><a href="#">Mis deseos <span>5</span></a><a href="#">Catálogo <span>14</span></a><a href="#">Terminados <span>9</span></a></aside>
+<main><h2>En curso</h2>
+<div class="wallet">
+<div class="wh"><div><div class="t">master.dev · Lydia Hallie · 16 cupones</div><h3>Claude Code</h3></div><div style="display:flex;gap:8px;align-items:center"><span class="c">QUEDAN 12 · 2h46</span><button>Retomar ↵</button><button class="g">Marcar hasta acá</button></div></div>
+<div class="coupons">
+<div class="cp used"><div class="n">L1 · 4m</div><b>Introduction</b></div><div class="cp used"><div class="n">L2 · 6m</div><b>Setup</b></div><div class="cp used"><div class="n">L3 · 9m</div><b>Context &amp; CLAUDE.md</b></div><div class="cp used"><div class="n">L4 · 8m</div><b>Slash commands</b></div>
+<div class="cp now"><div class="n">L5 · 12m</div><b>Permissions</b></div><div class="cp"><div class="n">L6 · 11m</div><b>Skills</b></div><div class="cp"><div class="n">L7 · 15m</div><b>Hooks</b></div><div class="cp"><div class="n">L8 · 10m</div><b>Subagents</b></div>
+<div class="cp"><div class="n">L9 · 9m</div><b>Plugins</b></div><div class="cp"><div class="n">L10 · 11m</div><b>Claude Desktop</b></div><div class="cp"><div class="n">L11 · 8m</div><b>MCP</b></div><div class="cp"><div class="n">L12 · 16m</div><b>Real project I</b></div>
+<div class="cp"><div class="n">L13 · 24m</div><b>Real project II</b></div><div class="cp"><div class="n">L14 · 21m</div><b>Real project III</b></div><div class="cp"><div class="n">L15 · 23m</div><b>Review</b></div><div class="cp"><div class="n">L16 · 10m</div><b>Wrapping up</b></div>
+</div></div>
+<div class="stack">
+<div class="tk"><div class="t">En curso · master.dev</div><b>Kubernetes</b><span class="c">QUEDAN 18 · 4h10</span></div>
+<div class="tk"><div class="t">Deseo nº 1 · master.dev</div><b>Rust for TypeScript Devs</b><span class="c">24 CUPONES · 6h00</span></div>
+<div class="tk"><div class="t">Deseo nº 2 · YouTube</div><b>Networking for Hackers</b><span class="c">22 CUPONES</span></div>
+</div>
+<p class="syn">Títulos de lecciones y duraciones: sintéticos de ejemplo.</p>
+</main></body></html>

@@ -1,0 +1,7 @@
+{"_type": "video", "id": "longvid0001", "title": "Curso de Go – completo", "channel": "", "uploader": "Uploader Demo",
+ "duration": 3600, "thumbnail": "https://i.ytimg.com/vi/longvid0001/maxresdefault.jpg",
+ "chapters": [
+  {"start_time": 0.0, "end_time": 95.0, "title": "Intro"},
+  {"start_time": 95.0, "end_time": 1800.0, "title": "Tipos"},
+  {"start_time": 1800.0, "end_time": 3600.0, "title": "Concurrencia"}
+ ]}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Learning Tracker</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="board">
+  <div class="brand"><span class="mark"></span>LEARNING<span class="source" id="source"></span></div>
+  <div id="title" class="course-title">…</div>
+  <button id="toggle" type="button" class="toggle" aria-pressed="false" disabled>
+    <span class="track"><span class="knob"></span></span>
+    <span class="toggle-text"><span id="toggle-label">Registro en pausa</span><span id="toggle-sub" class="sub">no cuenta lo que mires ahora</span></span>
+  </button>
+</header>
+
+<div id="prompt" class="notice" hidden>
+  <div id="prompt-text"></div>
+  <div class="row"><button id="prompt-yes" type="button" class="btn dark">Marcar vista</button><button id="prompt-no" type="button" class="btn">Ahora no</button></div>
+</div>
+
+<div id="import" class="notice" hidden>
+  <div id="import-text"></div>
+  <div class="row"><button id="import-btn" type="button" class="btn dark"></button></div>
+</div>
+
+<section id="marker" hidden>
+  <div class="label">Marcar hasta acá</div>
+  <div id="lessons" class="lessons" role="radiogroup" aria-label="Última lección hasta donde llegaste"></div>
+  <div class="minute">
+    <label for="pos">Quedé en el minuto</label>
+    <input id="pos" inputmode="numeric" placeholder="9:15 / -3:45" autocomplete="off">
+  </div>
+</section>
+
+<footer>
+  <div id="msg" class="msg" role="status"></div>
+  <div id="actions" class="actions" hidden>
+    <button id="save" type="button" class="btn primary"></button>
+    <button id="single" type="button" class="btn">Marcar solo esta lección</button>
+  </div>
+  <div id="path" class="path"></div>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

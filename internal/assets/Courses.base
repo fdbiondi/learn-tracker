@@ -1,0 +1,95 @@
+filters:
+  and:
+    - type == "course"
+    - '!file.path.contains("/_templates/")'
+properties:
+  title:
+    displayName: Curso
+  teacher:
+    displayName: Docente
+  progress:
+    displayName: "%"
+  remaining_min:
+    displayName: Falta (min)
+  current_lesson:
+    displayName: Lección
+  position:
+    displayName: Minuto
+  lesson_left:
+    displayName: Falta lección
+  last_session:
+    displayName: Última sesión
+  priority:
+    displayName: Orden
+  duration_min:
+    displayName: Duración (min)
+  finished:
+    displayName: Terminado
+views:
+  - type: table
+    name: En curso
+    filters:
+      and:
+        - status == "in-progress"
+    order:
+      - title
+      - current_lesson
+      - position
+      - lesson_left
+      - remaining_min
+      - progress
+      - last_session
+    sort:
+      - property: last_session
+        direction: DESC
+  - type: cards
+    name: Mis deseos
+    filters:
+      and:
+        - status == "wishlist"
+    order:
+      - title
+      - priority
+      - teacher
+      - duration_min
+      - remaining_min
+    sort:
+      - property: priority
+        direction: ASC
+    image: note.cover
+  - type: cards
+    name: Catálogo
+    filters:
+      and:
+        - status == "catalog"
+    groupBy:
+      property: tags
+      direction: ASC
+    order:
+      - title
+      - source
+      - teacher
+      - duration_min
+    image: note.cover
+  - type: table
+    name: Terminados
+    filters:
+      and:
+        - status == "done"
+    order:
+      - title
+      - finished
+      - duration_min
+    sort:
+      - property: finished
+        direction: DESC
+  - type: table
+    name: Abandonados
+    filters:
+      and:
+        - status == "dropped"
+    order:
+      - title
+      - current_lesson
+      - progress
+      - last_session

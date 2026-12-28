@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Learning — Tablero de salidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font:14px/1.45 Barlow,sans-serif;color:#14181c;background:#f4f4f1;display:grid;grid-template-columns:220px 1fr}
+.t{font-variant-numeric:tabular-nums}
+aside{border-right:1px solid #d6d7d2;padding:22px 14px;display:flex;flex-direction:column;gap:2px}
+aside h1{font:700 18px "Barlow Condensed";letter-spacing:.04em;margin:0 10px 20px;display:flex;align-items:center;gap:8px}
+aside h1 i{width:14px;height:14px;background:#e2231a;display:inline-block;border-radius:2px}
+aside a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:4px;color:#3c4246;text-decoration:none}
+aside a.on{background:#14181c;color:#fff;font-weight:600}
+aside .k{margin-top:auto;font-size:12px;color:#6b7378;padding:0 10px;line-height:1.9}
+main{padding:26px 32px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;justify-content:space-between;align-items:center}
+header h2{font:700 26px "Barlow Condensed";letter-spacing:.02em}
+.clock{font:600 22px "Barlow Condensed";color:#6b7378}
+.board{background:#14181c;color:#f4f4f1;border-radius:6px;padding:20px 24px}
+.board .lbl{font:600 12px Barlow;letter-spacing:.12em;text-transform:uppercase;color:#9aa3a8}
+.now{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end;padding:10px 0 18px;border-bottom:1px solid #2d3439}
+.now h3{font:700 38px "Barlow Condensed";line-height:1}
+.now .stop{font:600 20px "Barlow Condensed";color:#ffd200}
+.now .go{background:#ffd200;color:#14181c;border:0;font:700 15px Barlow;padding:10px 16px;border-radius:4px}
+.line{display:flex;align-items:center;margin-top:16px;gap:0}
+.line span{flex:1;height:4px;background:#3a4247;position:relative}
+.line span.d{background:#f4f4f1}
+.line span::before{content:"";position:absolute;left:-5px;top:-4px;width:12px;height:12px;border-radius:50%;background:#14181c;border:2px solid #6b7378}
+.line span.d::before{border-color:#f4f4f1;background:#f4f4f1}
+.line span.c::before{border-color:#ffd200;background:#ffd200;box-shadow:0 0 0 4px rgba(255,210,0,.25)}
+.lsec{display:flex;justify-content:space-between;font-size:12px;color:#9aa3a8;margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th{font:600 12px Barlow;letter-spacing:.1em;text-transform:uppercase;color:#6b7378;text-align:left;padding:8px 10px;border-bottom:2px solid #14181c}
+td{padding:12px 10px;border-bottom:1px solid #d6d7d2;font-size:15px}
+td.big{font:600 19px "Barlow Condensed"}
+td.r{text-align:right}
+.pl{display:inline-block;min-width:74px;text-align:center;font:600 12px Barlow;padding:2px 6px;border-radius:3px;background:#e7e7e2}
+.pl.fm{background:#e2231a;color:#fff}
+.pl.yt{background:#14181c;color:#fff}
+tr.sel td{background:#fff8d6}
+.syn{font-size:11px;color:#8a9196}
+</style></head><body>
+<aside><h1><i></i>LEARNING</h1>
+<a class="on" href="#">Salidas <span class="t">2 en curso</span></a><a href="#">Mis deseos <span class="t">5</span></a><a href="#">Catálogo <span class="t">14</span></a><a href="#">Terminados <span class="t">9</span></a><a href="#">Abandonados <span class="t">1</span></a>
+<div class="k">r retomar · a agregar<br>m marcar hasta acá<br>j/k mover · J/K reordenar</div></aside>
+<main>
+<header><h2>En curso · próximas salidas</h2><span class="clock t">mié 09 dic · 21:40</span></header>
+<div class="board">
+<div class="lbl">Próxima parada</div>
+<div class="now"><div><h3>Claude Code</h3><div style="color:#9aa3a8;margin-top:6px">master.dev · Lydia Hallie · 16 lecciones</div></div>
+<div style="text-align:right"><div class="stop t">L5 Permissions · desde 3:45</div><div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end"><button class="go">Retomar ↵</button></div></div></div>
+<div class="line"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="c"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="lsec t"><span>Introduction</span><span>Permissions, Skills &amp; Hooks</span><span>Plugins</span><span>Wrapping Up</span><span>llegada estimada 18 dic</span></div>
+</div>
+<table><thead><tr><th>Curso</th><th>Fuente</th><th>Avance</th><th class="r">Restante</th><th class="r">Llegada</th></tr></thead><tbody>
+<tr><td class="big">Kubernetes</td><td><span class="pl fm">master.dev</span></td><td class="t">L7 Pods · 22%</td><td class="r t">4h10</td><td class="r t">08 ene</td></tr>
+<tr><td class="big">Build your own Shell</td><td><span class="pl">codecrafters</span></td><td class="t">etapa 8 de 20</td><td class="r t">≈ 9h</td><td class="r t">20 ene</td></tr>
+<tr class="sel"><td class="big">Rust for TypeScript Devs</td><td><span class="pl fm">master.dev</span></td><td>deseo nº 1</td><td class="r t">6h00</td><td class="r t">03 feb</td></tr>
+<tr><td class="big">Complete Intro to Linux</td><td><span class="pl fm">master.dev</span></td><td>deseo nº 2</td><td class="r t">7h00</td><td class="r t">24 feb</td></tr>
+<tr><td class="big">Networking for Hackers</td><td><span class="pl yt">YouTube</span></td><td>deseo nº 3</td><td class="r t">22 videos</td><td class="r t">mar</td></tr>
+</tbody></table>
+<p class="syn">Llegadas calculadas con tu ritmo de las últimas 4 semanas (5h20/sem). Datos de ejemplo, sintéticos.</p>
+</main></body></html>

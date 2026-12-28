@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Learning Tracker",
+  "version": "0.2.0",
+  "description": "Registra el progreso de cursos de master.dev y YouTube en el vault de Obsidian (vía learn native-host).",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0HOAt3jxddMGpuCnTkj6ul3PjGNrf2CQdS3pqSke6c+j+kbXe2rTsiwZ6ouVFy8wgagEuA/u96uSvtdIaIdkzDwh/EXJY3YhSz1/5VU5l6o+uJgstYmn70j0HIMIqjwtEdEY4DKEwojlm5TeYfsaQg0kPPnZkQqQ4csqBpmZ8S+aPZDg1SjlK7QvYGP1xO/YoN1LNPf8T4qIM97pL7+WtDV9UqBMQJ+P99G5njsjj7Optm8i9trK7SvfrsZIB3trF3Dzj9lwKjDlws7AYXWD6cJLoxddNjt/f1MSq2++3VkClwH4aFZ0u5SrArN73ZMPsMDAX9366vXs3c/kt9/irQIDAQAB",
+  "permissions": ["nativeMessaging", "storage"],
+  "host_permissions": ["https://master.dev/*", "https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    { "matches": ["https://master.dev/courses/*"], "js": ["content.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.youtube.com/*"], "js": ["youtube.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Learning Tracker" }
+}

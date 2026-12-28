@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Learning — dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f4f1}
+a{color:#14181c}a:hover{color:#e2231a}
+::selection{background:#ffd200;color:#14181c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffd200;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: Barlow, sans-serif; font-size: 15px; line-height: 1.45; color: #14181c; background: #f4f4f1; min-height: 900px; display: flex; flex-wrap: wrap; font-variant-numeric: tabular-nums">
+<nav aria-label="Listas" style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; border-right: 1px solid #d6d7d2; padding: 24px 14px; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 10px; margin: 0 10px 24px; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 20px; letter-spacing: .06em">
+<span style="width: 14px; height: 14px; border-radius: 2px; background: #e2231a"></span>LEARNING</div>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<button onClick="{{n.pick}}" style="{{n.style}}">
+<span>{{n.label}}</span><span style="opacity: .75">{{n.count}}</span></button>
+</sc-for>
+<div style="margin-top: auto; padding: 16px 10px 0; border-top: 1px solid #d6d7d2; font-size: 13px; color: #5d656a; display: grid; grid-template-columns: 44px 1fr; gap: 6px 4px">
+<b style="color: #14181c">↵</b><span>retomar</span>
+<b style="color: #14181c">a</b><span>agregar URL</span>
+<b style="color: #14181c">m</b><span>marcar hasta acá</span>
+<b style="color: #14181c">J / K</b><span>subir / bajar deseo</span>
+<b style="color: #14181c">/</b><span>buscar</span></div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px 36px; display: flex; flex-direction: column; gap: 22px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 30px; letter-spacing: .01em">{{title}}</h1>
+<form style="display: flex; gap: 8px; flex: 0 1 460px">
+<label for="url" style="position: absolute; left: -9999px">URL del curso</label>
+<input id="url" placeholder="Pegá una URL de master.dev o YouTube" style="flex: 1; min-width: 0; font: 15px Barlow; padding: 10px 12px; border: 1px solid #c4c6c0; border-radius: 4px; background: #fff; color: #14181c">
+<button type="button" style="font: 600 15px Barlow; padding: 10px 16px; border-radius: 4px; border: 1px solid #14181c; background: #fff; color: #14181c; min-height: 44px">Agregar</button>
+</form>
+</header>
+<sc-if value="{{isCurso}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Próxima parada" style="background: #14181c; color: #f4f4f1; border-radius: 6px; padding: 22px 26px 20px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9b1b5">Próxima parada</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: flex-end; padding: 8px 0 18px; border-bottom: 1px solid #2d3439">
+<div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 44px; line-height: 1">Claude Code</h2>
+<div style="color: #a9b1b5; margin-top: 8px">master.dev · Lydia Hallie · 16 lecciones · 3h51</div></div>
+<div style="text-align: right">
+<div style="font-family: 'Barlow Condensed'; font-weight: 600; font-size: 24px; color: #ffd200">L5 Permissions · desde 9:15</div>
+<div style="color: #a9b1b5; font-size: 14px">faltan 3:45 de esta lección</div>
+<div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px">
+<button type="button" style="font: 600 15px Barlow; padding: 10px 14px; min-height: 44px; border-radius: 4px; border: 1px solid #4a5358; background: transparent; color: #f4f4f1">Marcar hasta acá</button>
+<a href="https://master.dev/courses/claude-code/" style="display: inline-flex; align-items: center; font: 700 15px Barlow; padding: 10px 18px; min-height: 44px; box-sizing: border-box; border-radius: 4px; background: #ffd200; color: #14181c; text-decoration: none">Retomar ↵</a></div></div></div>
+<div style="display: flex; gap: 3px; margin-top: 20px; align-items: center" aria-label="Lecciones: 4 vistas, la 5 en curso, 11 pendientes">
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="16">
+<span title="{{l.t}}" style="{{l.style}}"></span>
+</sc-for></div>
+<div style="display: flex; gap: 3px; margin-top: 10px; font-size: 12px; color: #a9b1b5">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<span style="{{s.style}}">{{s.label}}</span>
+</sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; font-size: 14px; color: #d4d9db">
+<span>Recorrido 48m de 3h51 · 21%</span><span>Llegada estimada <b style="color: #ffd200">viernes 18 dic</b></span><span>Último sello: hoy 21:12</span></div>
+</section>
+</sc-if>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; min-width: 640px">
+<thead><tr>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><th style="{{c.style}}">{{c.label}}</th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr style="{{r.trStyle}}">
+<td style="padding: 13px 10px; border-bottom: 1px solid #d6d7d2; font-family: 'Barlow Condensed'; font-weight: 600; font-size: 20px">{{r.name}}</td>
+<td style="padding: 13px 10px; border-bottom: 1px solid #d6d7d2"><span style="{{r.tagStyle}}">{{r.src}}</span></td>
+<td style="padding: 13px 10px; border-bottom: 1px solid #d6d7d2">{{r.c3}}</td>
+<td style="padding: 13px 10px; border-bottom: 1px solid #d6d7d2; text-align: right">{{r.c4}}</td>
+<td style="padding: 13px 10px; border-bottom: 1px solid #d6d7d2; text-align: right">{{r.c5}}</td>
+</tr>
+</sc-for>
+</tbody></table></div>
+<p style="margin: 0; font-size: 13px; color: #5d656a">{{foot}}</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { view: 'curso' }; }
+  renderVals() {
+    const v = this.state.view;
+    const NAV = [['curso','En curso','2'],['deseos','Mis deseos','5'],['catalogo','Catálogo','14'],['terminados','Terminados','9'],['abandonados','Abandonados','1']];
+    const nav = NAV.map(([id,label,count]) => ({ label, count,
+      pick: () => this.setState({ view: id }),
+      style: 'display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:4px;font:' + (v===id?'600':'500') + ' 15px Barlow;text-align:left;cursor:pointer;background:' + (v===id?'#14181c':'transparent') + ';color:' + (v===id?'#fff':'#3c4246') }));
+    const L = [[7,'Introduction'],[9,'Setup'],[12,'Context y CLAUDE.md'],[11,'Slash commands'],[13,'Permissions'],[17,'Skills'],[18,'Hooks'],[15,'Plugins'],[13,'Claude Desktop'],[14,'Subagents'],[16,'MCP'],[19,'Proyecto I'],[22,'Proyecto II'],[21,'Proyecto III'],[15,'Review'],[9,'Cierre']];
+    const lessons = L.map(([m,t],i) => { const st = i<4?'d':i===4?'c':'p';
+      const bg = st==='d' ? '#f4f4f1' : st==='c' ? 'linear-gradient(90deg,#ffd200 71%,#3a4247 71%)' : '#3a4247';
+      return { t: 'L'+(i+1)+' '+t+' · '+m+'m', style: 'flex:'+m+' 1 0;height:'+(st==='c'?14:8)+'px;border-radius:2px;background:'+bg }; });
+    const sections = [[16,'Introduction'],[71,'Permissions, Skills & Hooks'],[28,'Plugins'],[116,'Wrapping Up']].map(([m,l]) => ({ label: l, style: 'flex:'+m+' 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-top:1px solid #4a5358;padding-top:6px' }));
+    const tag = s => 'display:inline-block;min-width:84px;text-align:center;font-size:13px;font-weight:600;padding:2px 8px;border-radius:3px;' + (s==='master.dev'?'background:#e2231a;color:#fff':s==='YouTube'?'background:#14181c;color:#fff':'background:#e4e4de;color:#14181c');
+    const th = (l,r) => ({ label: l, style: 'font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5d656a;text-align:'+(r?'right':'left')+';padding:8px 10px;border-bottom:2px solid #14181c' });
+    const mk = (rows, sel) => rows.map((r,i) => ({ name:r[0], src:r[1], c3:r[2], c4:r[3], c5:r[4], tagStyle: tag(r[1]), trStyle: i===sel?'background:#fff6c7':'' }));
+    let title, cols, rows, foot;
+    if (v==='curso') { title='En curso · próximas salidas'; cols=[th('Curso'),th('Andén'),th('Avance'),th('Restante',1),th('Llegada',1)];
+      rows=mk([['Kubernetes','master.dev','L7 Pods · 22%','4h10','jue 08 ene'],['Build your own Shell','codecrafters','etapa 8 de 20','≈ 9h','mar 20 ene'],['Rust for TypeScript Devs','master.dev','deseo nº 1','6h00','mar 03 feb'],['Complete Intro to Linux','master.dev','deseo nº 2','7h00','mar 24 feb']],-1);
+      foot='Llegadas calculadas con tu ritmo de las últimas 4 semanas: 5h20 por semana. Datos de ejemplo.'; }
+    else if (v==='deseos') { title='Mis deseos · orden de salida'; cols=[th('Curso'),th('Andén'),th('Docente / formato'),th('Duración',1),th('Saldría',1)];
+      rows=mk([['Rust for TypeScript Devs','master.dev','Richard Feldman','6h00','mar 03 feb'],['Complete Intro to Linux','master.dev','Jem Young','7h00','mar 24 feb'],['Zero to Production in Rust','libro','13 capítulos','≈ 20h','mar 16 mar'],['Networking for Hackers','YouTube','22 videos','4h40','abr'],['Complete Intro to Databases','master.dev','Brian Holt','8h00','may']],0);
+      foot='J / K mueve el deseo seleccionado. ↵ lo pasa a En curso. Datos de ejemplo.'; }
+    else if (v==='catalogo') { title='Catálogo · todo lo que podrías hacer'; cols=[th('Curso'),th('Andén'),th('Tema'),th('Duración',1),th('Agregado',1)];
+      rows=mk([['Enterprise UI Dev','master.dev','arquitectura','5h30','02 dic'],['Advanced Elm','master.dev','lenguajes','4h00','28 nov'],['Bevy: juegos en Rust','YouTube','gamedev','31 videos','20 nov'],['Designing Data-Intensive Apps','libro','backend','12 cap.','14 nov'],['Hacking with Kali','YouTube','seguridad','18 videos','03 nov']],-1);
+      foot='d agrega a Mis deseos. Sin fecha ni compromiso: esto es la góndola. Datos de ejemplo.'; }
+    else { title = v==='terminados'?'Terminados':'Abandonados'; cols=[th('Curso'),th('Andén'),th('Lecciones'),th('Tiempo',1),th('Fecha',1)];
+      rows=mk(v==='terminados'?[['Complete Intro to React','master.dev','42 / 42','8h12','15 nov'],['Rustlings','local','94 / 94','≈ 14h','30 oct'],['Git In-depth','master.dev','28 / 28','4h50','12 oct']]:[['Intro to Scala','local','6 / 30','2h10','ago']],-1);
+      foot='Nada se borra: un curso abandonado queda con su avance. Datos de ejemplo.'; }
+    return { nav, lessons, sections, cols, rows, title, foot, isCurso: v==='curso' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{"_type": "playlist", "id": "PLtest123456", "title": "Rust desde cero [2026]", "channel": "Canal Demo", "uploader": "Canal Demo",
+ "thumbnails": [{"url": "https://i.ytimg.com/pl/small.jpg", "height": 94}, {"url": "https://i.ytimg.com/pl/big.jpg", "height": 1080}],
+ "entries": [
+  {"_type": "url", "id": "vid0000001a", "title": "Intro · instalación", "duration": 427.0},
+  {"_type": "url", "id": "vid0000002b", "title": "[Private video]", "duration": null},
+  {"_type": "url", "id": "vid0000003c", "title": "Ownership  y\n borrowing", "duration": 1805.4}
+ ]}
