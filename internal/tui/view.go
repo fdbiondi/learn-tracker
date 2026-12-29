@@ -48,6 +48,37 @@ func fit(s string, w int) string {
 	return s + strings.Repeat(" ", w-runewidth.StringWidth(s))
 }
 
+// minRemoveTitle is the minimum title width (including "…") in the remove prompt.
+const minRemoveTitle = 8
+
+// removePrompt builds the remove confirmation so the keys are always visible:
+// it truncates only the title, then drops the destination, and never exceeds w.
+func removePrompt(title string, w int) string {
+	const (
+		prefix = "¿Quitar «"
+		closer = "»?"
+		dest   = " va a la papelera de Obsidian"
+		keys   = " · s confirma · cualquier otra tecla cancela"
+	)
+	build := func(withDest bool) (string, int) {
+		tail := closer + keys
+		if withDest {
+			tail = closer + dest + keys
+		}
+		return tail, w - runewidth.StringWidth(prefix+tail)
+	}
+	need := min(runewidth.StringWidth(title), minRemoveTitle)
+	tail, avail := build(true)
+	if avail < need {
+		tail, avail = build(false)
+	}
+	s := prefix + runewidth.Truncate(title, max(avail, 1), "…") + tail
+	if runewidth.StringWidth(s) > w {
+		s = runewidth.Truncate(s, max(w, 0), "…")
+	}
+	return s
+}
+
 // right pads s on the left to w cells.
 func right(s string, w int) string {
 	s = runewidth.Truncate(s, w, "…")
@@ -100,7 +131,7 @@ func (m *Model) topBar(w int) string {
 func (m *Model) statusLine(w int) string {
 	switch {
 	case m.prompt == promptRemove:
-		return sBright.Bold(true).Render(fit(fmt.Sprintf("¿Quitar «%s»? va a la papelera de Obsidian · s confirma · cualquier otra tecla cancela", m.removeTitle), w))
+		return sBright.Bold(true).Render(fit(removePrompt(m.removeTitle, w), w))
 	case m.prompt != promptNone:
 		return m.input.View()
 	case m.busy && m.stage != 0:
