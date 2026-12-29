@@ -66,6 +66,7 @@ const (
 	promptSearch
 	promptPosition
 	promptAdd
+	promptRemove
 )
 
 // Model is the bubbletea model.
@@ -84,6 +85,8 @@ type Model struct {
 
 	prompt int
 	input  textinput.Model
+
+	removeSlug, removeTitle string // course pending confirmation (promptRemove)
 
 	msg    string
 	msgErr bool
@@ -307,6 +310,15 @@ func (m *Model) startPrompt(kind int, placeholder string) tea.Cmd {
 
 func (m *Model) updatePrompt(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	kind := m.prompt
+	if kind == promptRemove {
+		m.prompt = promptNone
+		if msg.String() == "s" || msg.String() == "S" {
+			m.remove()
+		} else {
+			m.setMsg(nil, "cancelado")
+		}
+		return m, nil
+	}
 	switch msg.Type {
 	case tea.KeyEsc:
 		m.prompt = promptNone
@@ -402,6 +414,8 @@ func (m *Model) updateKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, m.startPrompt(promptPosition, "9:15 o -3:45")
 	case "d":
 		m.setStatus("wishlist", 0)
+	case "D":
+		m.askRemove()
 	case "s":
 		m.setStatus("in-progress", 0)
 	case "t":
@@ -549,6 +563,42 @@ func (m *Model) setStatus(status string, pos int) {
 		}
 		return changed, "→ " + label, err
 	})
+}
+
+// askRemove opens the confirmation to remove the selected course, or shows
+// why it cannot be removed.
+func (m *Model) askRemove() {
+	n := m.selected()
+	if n == nil {
+		return
+	}
+	if err := core.CanRemove(n); err != nil {
+		m.setMsg(err, "")
+		return
+	}
+	m.removeSlug, m.removeTitle = n.Slug(), n.Title()
+	m.prompt = promptRemove
+}
+
+// remove re-reads the course from disk and moves it to Obsidian's trash.
+func (m *Model) remove() {
+	slug := m.removeSlug
+	all, _ := m.o.Store.List()
+	var n *core.Note
+	for _, x := range all {
+		if x.Slug() == slug {
+			n = x
+		}
+	}
+	if n == nil {
+		m.setMsg(fmt.Errorf("no se encontró %s en el disco", slug), "")
+		m.reload("")
+		return
+	}
+	_, err := core.Remove(n, core.TrashPath(m.o.VaultPath))
+	m.reload("")
+	m.clampLesson()
+	m.setMsg(err, "quitado: %s (papelera de Obsidian)", slug)
 }
 
 func (m *Model) reorder(d int) {

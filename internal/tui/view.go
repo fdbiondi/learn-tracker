@@ -99,6 +99,8 @@ func (m *Model) topBar(w int) string {
 
 func (m *Model) statusLine(w int) string {
 	switch {
+	case m.prompt == promptRemove:
+		return sBright.Bold(true).Render(fit(fmt.Sprintf("¿Quitar «%s»? va a la papelera de Obsidian · s confirma · cualquier otra tecla cancela", m.removeTitle), w))
 	case m.prompt != promptNone:
 		return m.input.View()
 	case m.busy && m.stage != 0:
@@ -119,7 +121,7 @@ func (m *Model) statusLine(w int) string {
 
 var keyHelp = [][2]string{
 	{"↵", "retomar"}, {"m", "marcar hasta acá"}, {"x", "marcar suelta"}, {"p", "minuto"}, {"u", "deshacer"},
-	{"a", "agregar URL"}, {"d", "a deseos"}, {"J/K", "reordenar"}, {"s/t/b/c", "en curso/terminado/abandonar/catálogo"},
+	{"a", "agregar URL"}, {"d", "a deseos"}, {"D", "quitar (Catálogo, sin empezar)"}, {"J/K", "reordenar"}, {"s/t/b/c", "en curso/terminado/abandonar/catálogo"},
 	{"/", "buscar"}, {"o", "abrir en Obsidian"}, {"tab", "lecciones"}, {"r", "recargar"}, {"q", "salir"},
 }
 

@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bufio"
 	"fmt"
 	"strconv"
 	"strings"
@@ -139,10 +140,6 @@ func (a *app) listFailed() error {
 	return nil
 }
 
-var statusLabel = map[string]string{
-	"in-progress": "En curso", "wishlist": "Mis deseos", "catalog": "Catálogo", "done": "Terminados", "dropped": "Abandonados",
-}
-
 func (a *app) lsCmd() *cobra.Command {
 	var wish, catalog, done, dropped, all bool
 	c := &cobra.Command{
@@ -177,7 +174,7 @@ func (a *app) lsCmd() *cobra.Command {
 					fmt.Fprintln(a.out)
 				}
 				first = false
-				fmt.Fprintf(a.out, "%s (%d)\n", statusLabel[st], len(group))
+				fmt.Fprintf(a.out, "%s (%d)\n", core.StatusLabel(st), len(group))
 				if len(group) > 0 {
 					a.table(group, st == "wishlist")
 				}
@@ -284,10 +281,45 @@ func (a *app) setStatus(query, status string, pos int) error {
 		return err
 	}
 	if len(changed) == 0 {
-		fmt.Fprintf(a.out, "%s ya está en %s\n", n.Slug(), statusLabel[status])
+		fmt.Fprintf(a.out, "%s ya está en %s\n", n.Slug(), core.StatusLabel(status))
 		return nil
 	}
 	return a.save(changed...)
+}
+
+func (a *app) removeCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "remove <curso>",
+		Short: "Quitar un curso del Catálogo que nunca se empezó (va a la papelera de Obsidian)",
+		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			n, _, err := a.load(args[0])
+			if err != nil {
+				return err
+			}
+			if err := core.CanRemove(n); err != nil {
+				return err
+			}
+			in := cmd.InOrStdin()
+			if !stdinIsTerminal(in) {
+				return fmt.Errorf("no se quitó nada: la confirmación necesita una terminal interactiva")
+			}
+			fmt.Fprintf(a.out, "¿Quitar «%s» (%s) del Catálogo? La nota va a la papelera de Obsidian (.trash). [s/N]: ", n.Title(), n.Slug())
+			line, _ := bufio.NewReader(in).ReadString('\n')
+			switch strings.ToLower(strings.TrimSpace(line)) {
+			case "s", "si", "sí":
+			default:
+				fmt.Fprintln(a.out, "cancelado: no se quitó nada")
+				return nil
+			}
+			dest, err := core.Remove(n, core.TrashPath(a.cfg.VaultPath))
+			if err != nil {
+				return err
+			}
+			fmt.Fprintf(a.out, "quitado: %s → %s\n", n.Slug(), a.rel(dest))
+			return nil
+		},
+	}
 }
 
 func (a *app) markCmd() *cobra.Command {
