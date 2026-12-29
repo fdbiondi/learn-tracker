@@ -11,6 +11,8 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
+	"github.com/mattn/go-runewidth"
 
 	"github.com/fdbiondi/learning-tracker/internal/core"
 	"github.com/fdbiondi/learning-tracker/internal/importer"
@@ -232,6 +234,59 @@ func TestStatusAndReorder(t *testing.T) {
 	f.keys(t, "1", "J")
 	if v := f.view(); !strings.Contains(v, "error: J/K reordena Mis deseos") {
 		t.Errorf("J outside wishlist:\n%s", v)
+	}
+}
+
+func TestRemovePrompt(t *testing.T) {
+	const keys = "s confirma · cualquier otra tecla cancela"
+	long := strings.Repeat("Curso larguísimo ", 6)
+	short := "¿Quitar «Landing»? va a la papelera de Obsidian · " + keys
+	cases := []struct {
+		name, title string
+		w           int
+		exact       string
+		ellipsis    bool
+		dest        bool
+		keysShown   bool
+	}{
+		{"short", "Landing", 120, short, false, true, true},
+		{"long wide", long, 120, "", true, true, true},
+		{"long narrow", long, 70, "", true, false, true},
+		{"tiny", long, 30, "", false, false, false},
+	}
+	for _, c := range cases {
+		got := removePrompt(c.title, c.w)
+		if w := runewidth.StringWidth(got); w > c.w {
+			t.Errorf("%s: width %d > %d: %q", c.name, w, c.w, got)
+		}
+		if c.exact != "" && got != c.exact {
+			t.Errorf("%s: got %q", c.name, got)
+		}
+		if strings.Contains(got, "…") != c.ellipsis && c.name != "tiny" {
+			t.Errorf("%s: ellipsis mismatch: %q", c.name, got)
+		}
+		if strings.Contains(got, "papelera") != c.dest {
+			t.Errorf("%s: destination mismatch: %q", c.name, got)
+		}
+		if c.keysShown && !strings.HasSuffix(got, keys) {
+			t.Errorf("%s: keys missing: %q", c.name, got)
+		}
+	}
+}
+
+func TestRemoveLongTitleView(t *testing.T) {
+	f := setup(t)
+	f.m.Update(tea.WindowSizeMsg{Width: 70, Height: 36})
+	f.m.prompt = promptRemove
+	f.m.removeTitle = strings.Repeat("Curso larguísimo ", 6)
+	v := f.view()
+	if !strings.Contains(v, "s confirma · cualquier otra tecla cancela") {
+		t.Errorf("keys not visible:\n%s", v)
+	}
+	for _, l := range strings.Split(v, "\n") {
+		if lipgloss.Width(l) > 70 {
+			t.Errorf("line wider than 70 (%d): %q", lipgloss.Width(l), l)
+		}
 	}
 }
 

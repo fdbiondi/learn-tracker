@@ -399,7 +399,7 @@ function renderConfirm() {
   }
   el.innerHTML = `<div class="lt-veil lt-helpveil" data-cveil="1"><div class="lt-helpbox lt-confirm" role="dialog" aria-modal="true" aria-label="Quitar ${esc(c.title)}">
 <h2>¿Quitar «${esc(c.title)}» del Catálogo?</h2>
-<p>La nota va a la papelera de Obsidian (.trash). No se borra: la podés recuperar a mano desde Obsidian.</p>
+<p>La nota va a la carpeta .trash del vault. No se borra: la podés recuperar buscándola en esa carpeta con el explorador de archivos (está oculta, no aparece en Obsidian).</p>
 <div class="lt-actions"><button class="lt-btn" id="lt-cancel" data-confirm="no">Cancelar <span class="lt-key">esc</span></button><button class="lt-btn" data-confirm="yes">Quitar <span class="lt-key">s</span></button></div>
 </div></div>`;
   $('lt-cancel').focus();

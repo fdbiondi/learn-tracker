@@ -48,6 +48,37 @@ func fit(s string, w int) string {
 	return s + strings.Repeat(" ", w-runewidth.StringWidth(s))
 }
 
+// minRemoveTitle is the minimum title width (including "…") in the remove prompt.
+const minRemoveTitle = 8
+
+// removePrompt builds the remove confirmation so the keys are always visible:
+// it truncates only the title, then drops the destination, and never exceeds w.
+func removePrompt(title string, w int) string {
+	const (
+		prefix = "¿Quitar «"
+		closer = "»?"
+		dest   = " va a la papelera de Obsidian"
+		keys   = " · s confirma · cualquier otra tecla cancela"
+	)
+	build := func(withDest bool) (string, int) {
+		tail := closer + keys
+		if withDest {
+			tail = closer + dest + keys
+		}
+		return tail, w - runewidth.StringWidth(prefix+tail)
+	}
+	need := min(runewidth.StringWidth(title), minRemoveTitle)
+	tail, avail := build(true)
+	if avail < need {
+		tail, avail = build(false)
+	}
+	s := prefix + runewidth.Truncate(title, max(avail, 1), "…") + tail
+	if runewidth.StringWidth(s) > w {
+		s = runewidth.Truncate(s, max(w, 0), "…")
+	}
+	return s
+}
+
 // right pads s on the left to w cells.
 func right(s string, w int) string {
 	s = runewidth.Truncate(s, w, "…")
@@ -78,16 +109,24 @@ func (m *Model) View() string {
 }
 
 func (m *Model) topBar(w int) string {
-	parts := []string{sBrand.Render("learn")}
-	for i, name := range tabNames {
-		label := fmt.Sprintf("%d %s", i+1, name)
-		if i == m.tab {
-			parts = append(parts, sTab.Render(label))
-		} else {
-			parts = append(parts, sSecondary.Render(" "+label+" "))
+	build := func(compact bool) string {
+		parts := []string{sBrand.Render("learn")}
+		for i, name := range tabNames {
+			label := fmt.Sprintf("%d %s", i+1, name)
+			if i == m.tab {
+				parts = append(parts, sTab.Render(label))
+			} else if compact {
+				parts = append(parts, sSecondary.Render(fmt.Sprintf(" %d ", i+1)))
+			} else {
+				parts = append(parts, sSecondary.Render(" "+label+" "))
+			}
 		}
+		return strings.Join(parts, " ")
 	}
-	tabs := strings.Join(parts, " ")
+	tabs := build(false)
+	if lipgloss.Width(tabs) > w {
+		tabs = build(true) // narrow terminal: only the active tab keeps its name
+	}
 	now := m.o.Now()
 	clock := sSecondary.Render(core.FormatDay(now, true) + " " + now.Format("15:04"))
 	gap := w - lipgloss.Width(tabs) - lipgloss.Width(clock)
@@ -100,7 +139,7 @@ func (m *Model) topBar(w int) string {
 func (m *Model) statusLine(w int) string {
 	switch {
 	case m.prompt == promptRemove:
-		return sBright.Bold(true).Render(fit(fmt.Sprintf("¿Quitar «%s»? va a la papelera de Obsidian · s confirma · cualquier otra tecla cancela", m.removeTitle), w))
+		return sBright.Bold(true).Render(fit(removePrompt(m.removeTitle, w), w))
 	case m.prompt != promptNone:
 		return m.input.View()
 	case m.busy && m.stage != 0:
