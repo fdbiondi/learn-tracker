@@ -66,7 +66,7 @@ var tabs = []struct{ id, label, note string }{
 	{"inicio", "Inicio", ""},
 	{"in-progress", "En curso", "Los que estás haciendo ahora. ↵ retoma el seleccionado."},
 	{"wishlist", "Mis deseos", "Orden de salida: las fechas salen de tu ritmo de las últimas 4 semanas. J / K mueve el seleccionado."},
-	{"catalog", "Catálogo", "Todo lo que podrías hacer, sin compromiso. d pasa un curso a Mis deseos."},
+	{"catalog", "Catálogo", "Todo lo que podrías hacer, sin compromiso. d pasa un curso a Mis deseos. D quita uno que nunca empezaste (va a la papelera de Obsidian)."},
 	{"done", "Terminados", "Nada se borra: cada curso guarda sus sesiones."},
 	{"dropped", "Abandonados", "Quedan con su avance; se pueden retomar."},
 }
@@ -528,6 +528,47 @@ func (a *App) SetStatus(slug, status string) Result {
 		}
 		return changed, "→ " + label, err
 	})
+}
+
+// findLocked re-reads the notes from disk and returns the course slug; the
+// caller holds a.mu.
+func (a *App) findLocked(slug string) (*core.Note, error) {
+	all, _ := a.o.Store.List()
+	for _, x := range all {
+		if x.Slug() == slug {
+			return x, nil
+		}
+	}
+	return nil, fmt.Errorf("no se encontró %s en el disco", slug)
+}
+
+// CanRemove says whether the course can be removed (Catálogo, never started);
+// if not, Msg explains why.
+func (a *App) CanRemove(slug string) Result {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	n, err := a.findLocked(slug)
+	if err == nil {
+		err = core.CanRemove(n)
+	}
+	if err != nil {
+		return fail(err)
+	}
+	return Result{OK: true, Slug: slug}
+}
+
+// Remove moves a never-started Catálogo course to Obsidian's trash.
+func (a *App) Remove(slug string) Result {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	n, err := a.findLocked(slug)
+	if err != nil {
+		return fail(err)
+	}
+	if _, err := core.Remove(n, core.TrashPath(a.o.VaultPath)); err != nil {
+		return fail(err)
+	}
+	return Result{OK: true, Msg: slug + " · quitado (papelera de Obsidian)", Slug: slug}
 }
 
 // Reorder moves a wish d places (J = +1, K = -1).

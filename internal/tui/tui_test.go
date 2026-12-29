@@ -235,6 +235,52 @@ func TestStatusAndReorder(t *testing.T) {
 	}
 }
 
+func TestRemove(t *testing.T) {
+	f := setup(t)
+	f.keys(t, "3", "D")
+	if v := f.view(); !strings.Contains(v, "¿Quitar «Landing»?") || !strings.Contains(v, "papelera de Obsidian") {
+		t.Fatalf("no confirmation:\n%s", v)
+	}
+	before := f.read(t, "landing.md")
+	for _, k := range []string{"n", "esc"} {
+		f.keys(t, k)
+		if v := f.view(); strings.Contains(v, "¿Quitar") || !strings.Contains(v, "cancelado") {
+			t.Errorf("%s did not cancel:\n%s", k, v)
+		}
+		if f.read(t, "landing.md") != before {
+			t.Fatal("note changed after cancel")
+		}
+		f.keys(t, "D")
+	}
+	f.keys(t, "s")
+	if _, err := os.Stat(filepath.Join(f.dir, "landing.md")); !os.IsNotExist(err) {
+		t.Error("landing still in the courses folder")
+	}
+	trashed, err := os.ReadFile(filepath.Join(filepath.Dir(f.dir), ".trash", "landing.md"))
+	if err != nil || string(trashed) != before {
+		t.Errorf("trash: %v", err)
+	}
+	if v := f.view(); !strings.Contains(v, "─ Catálogo (0)") || !strings.Contains(v, "quitado: landing") {
+		t.Errorf("after remove:\n%s", v)
+	}
+}
+
+func TestRemoveRefused(t *testing.T) {
+	f := setup(t)
+	f.keys(t, "D") // basic is in progress
+	v := f.view()
+	if !strings.Contains(v, "error: «Basic Course» no está en el Catálogo") || strings.Contains(v, "¿Quitar") {
+		t.Errorf("in-progress:\n%s", v)
+	}
+	f.keys(t, "c", "3", "D") // started, back in the Catálogo
+	if v := f.view(); !strings.Contains(v, "ya fue empezado") || strings.Contains(v, "¿Quitar") {
+		t.Errorf("started:\n%s", v)
+	}
+	if !strings.Contains(f.view(), "quitar (Catálogo, sin empezar)") {
+		t.Error("help lacks D")
+	}
+}
+
 func TestOpenAndAdd(t *testing.T) {
 	f := setup(t)
 	f.keys(t, "enter")

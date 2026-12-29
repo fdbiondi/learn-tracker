@@ -45,7 +45,7 @@ func NewRoot() *cobra.Command {
 	}
 	root.PersistentFlags().StringVar(&a.vaultFlag, "vault", "", "ruta del vault (pisa config y "+config.EnvVault+")")
 	root.AddCommand(
-		a.initCmd(), a.addCmd(), a.nativeHostCmd(), a.lsCmd(), a.markCmd(), a.syncCmd(), a.configCmd(), a.prioCmd(), a.statsCmd(), a.tuiCmd(), a.desktopEntryCmd(),
+		a.initCmd(), a.addCmd(), a.nativeHostCmd(), a.lsCmd(), a.markCmd(), a.syncCmd(), a.configCmd(), a.prioCmd(), a.statsCmd(), a.tuiCmd(), a.desktopEntryCmd(), a.removeCmd(),
 		a.statusCmd("wish", "wishlist", "Pasar a Mis deseos ([n] = lugar, 1 = próximo; sin n va al final)", true),
 		a.statusCmd("start", "in-progress", "Pasar a En curso (pone started si está vacío)", false),
 		a.statusCmd("done", "done", "Pasar a Terminados (pone finished si está vacío)", false),

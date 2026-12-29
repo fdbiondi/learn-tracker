@@ -264,6 +264,85 @@ func runSplit(t *testing.T, args ...string) (stdout, stderr string, err error) {
 	return o.String(), e.String(), err
 }
 
+// runIn runs learn with the given stdin.
+func runIn(t *testing.T, in string, args ...string) (string, error) {
+	t.Helper()
+	root := NewRoot()
+	var out bytes.Buffer
+	root.SetOut(&out)
+	root.SetErr(&out)
+	root.SetIn(strings.NewReader(in))
+	root.SetArgs(args)
+	err := root.Execute()
+	return out.String(), err
+}
+
+func TestRemove(t *testing.T) {
+	vault := setup(t)
+	orig := stdinIsTerminal
+	t.Cleanup(func() { stdinIsTerminal = orig })
+	stdinIsTerminal = func(io.Reader) bool { return true }
+	landing := filepath.Join(vault, coursesDir, "landing.md")
+	before := note(t, vault, "landing")
+
+	for _, in := range []string{"n\n", "", "\n", "no\n"} {
+		out, err := runIn(t, in, "remove", "landing")
+		if err != nil || !strings.Contains(out, "cancelado") || !strings.Contains(out, "«Landing»") {
+			t.Fatalf("cancel %q: %v\n%s", in, err, out)
+		}
+		if note(t, vault, "landing") != before {
+			t.Fatal("note changed after cancel")
+		}
+	}
+
+	out, err := runIn(t, "S\n", "remove", "land")
+	if err != nil || !strings.Contains(out, "quitado: landing → "+filepath.Join(".trash", "landing.md")) {
+		t.Fatalf("remove: %v\n%s", err, out)
+	}
+	if _, err := os.Stat(landing); !os.IsNotExist(err) {
+		t.Error("original still exists")
+	}
+	got, err := os.ReadFile(filepath.Join(vault, ".trash", "landing.md"))
+	if err != nil || string(got) != before {
+		t.Errorf("trash content differs: %v", err)
+	}
+}
+
+func TestRemoveRefusals(t *testing.T) {
+	vault := setup(t)
+	orig := stdinIsTerminal
+	t.Cleanup(func() { stdinIsTerminal = orig })
+
+	// Not interactive: nothing is moved.
+	stdinIsTerminal = func(io.Reader) bool { return false }
+	if _, err := runIn(t, "s\n", "remove", "landing"); err == nil || !strings.Contains(err.Error(), "terminal interactiva") {
+		t.Errorf("non-interactive: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(vault, coursesDir, "landing.md")); err != nil {
+		t.Error("landing moved without a terminal")
+	}
+
+	stdinIsTerminal = func(io.Reader) bool { return true }
+	// Course outside the Catálogo: error, no question.
+	out, err := runIn(t, "s\n", "remove", "loose")
+	if err == nil || !strings.Contains(err.Error(), "no está en el Catálogo") || strings.Contains(out, "[s/N]") {
+		t.Errorf("loose: %v\n%s", err, out)
+	}
+	// Started course back in the Catálogo.
+	mustRun(t, "catalog", "basic")
+	out, err = runIn(t, "s\n", "remove", "basic")
+	if err == nil || !strings.Contains(err.Error(), "ya fue empezado") || strings.Contains(out, "[s/N]") {
+		t.Errorf("started: %v\n%s", err, out)
+	}
+	if _, err := os.Stat(filepath.Join(vault, coursesDir, "basic.md")); err != nil {
+		t.Error("basic moved")
+	}
+	c, _, _ := NewRoot().Find([]string{"remove"})
+	if c.Flags().HasFlags() {
+		t.Error("remove must not have flags to skip confirmation")
+	}
+}
+
 func TestAddProgress(t *testing.T) {
 	const u = "https://master.dev/courses/demo/"
 	fail := false

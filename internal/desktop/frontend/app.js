@@ -31,6 +31,7 @@ const S = {
   busy: false,
   /** @type {Set<string>} */ badCovers: new Set(),
   help: false,
+  /** @type {null | {slug: string, title: string}} */ confirm: null,
 };
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
@@ -375,6 +376,44 @@ function confirmPanel() {
   act(api().Mark(p.slug, l.num, p.mode, at));
 }
 
+/** Asks Go whether the course can be removed; opens the confirmation if so. */
+async function askRemove(/** @type {string} */ slug) {
+  const c = course(slug);
+  if (!c) return;
+  try {
+    const r = await api().CanRemove(slug);
+    if (!r.ok) return say(r.msg, true);
+  } catch (e) {
+    return say('error: ' + e, true);
+  }
+  S.confirm = { slug, title: c.title };
+  renderConfirm();
+}
+
+function renderConfirm() {
+  const el = $('confirm');
+  const c = S.confirm;
+  if (!c) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `<div class="lt-veil lt-helpveil" data-cveil="1"><div class="lt-helpbox lt-confirm" role="dialog" aria-modal="true" aria-label="Quitar ${esc(c.title)}">
+<h2>¿Quitar «${esc(c.title)}» del Catálogo?</h2>
+<p>La nota va a la papelera de Obsidian (.trash). No se borra: la podés recuperar a mano desde Obsidian.</p>
+<div class="lt-actions"><button class="lt-btn" id="lt-cancel" data-confirm="no">Cancelar <span class="lt-key">esc</span></button><button class="lt-btn" data-confirm="yes">Quitar <span class="lt-key">s</span></button></div>
+</div></div>`;
+  $('lt-cancel').focus();
+}
+
+function closeConfirm(/** @type {boolean} */ yes) {
+  const c = S.confirm;
+  S.confirm = null;
+  renderConfirm();
+  if (!c) return;
+  if (yes) act(api().Remove(c.slug));
+  else say('cancelado');
+}
+
 function setTab(/** @type {string} */ id) {
   if (S.tab === id) return;
   S.tab = id;
@@ -453,6 +492,14 @@ function onPanelKey(/** @type {KeyboardEvent} */ e) {
 
 function onKey(/** @type {KeyboardEvent} */ e) {
   if (!S.v || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.confirm) {
+    // Enter is left to the focused button (starts on Cancelar).
+    if (e.key === 's') closeConfirm(true);
+    else if (e.key === 'Escape' || e.key === 'n') closeConfirm(false);
+    else if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') return;
+    e.preventDefault();
+    return;
+  }
   if (S.help) {
     if (e.key === 'Escape' || e.key === '?') {
       e.preventDefault();
@@ -487,6 +534,7 @@ function onKey(/** @type {KeyboardEvent} */ e) {
   else if (k === 'Enter') act(api().Resume(slug, 0));
   else if (k in MODE_KEY) openPanel(slug, /** @type {any} */ (MODE_KEY)[k]);
   else if (k in STATUS_KEY) act(api().SetStatus(slug, /** @type {any} */ (STATUS_KEY)[k]));
+  else if (k === 'D') askRemove(slug);
   else if (k === 'J' || k === 'K') act(api().Reorder(slug, k === 'J' ? 1 : -1));
   else if (k === 'o') act(api().OpenObsidian(slug));
   else return;
@@ -560,6 +608,12 @@ function onInput(/** @type {Event} */ e) {
 
 function onClick(/** @type {MouseEvent} */ e) {
   const t = /** @type {HTMLElement} */ (e.target);
+  if (S.confirm) {
+    const b = /** @type {HTMLElement | null} */ (t.closest('[data-confirm]'));
+    if (b) closeConfirm(b.dataset.confirm === 'yes');
+    else if (t.dataset.cveil) closeConfirm(false);
+    return;
+  }
   const tab = /** @type {HTMLElement | null} */ (t.closest('[data-tab]'));
   if (tab) return setTab(/** @type {string} */ (tab.dataset.tab));
   if (t.closest('[data-help]') || t.dataset.helpveil) return toggleHelp();
@@ -614,7 +668,7 @@ const HELP = [
   ['Moverse', [['← → ↑ ↓', 'moverse entre portadas (también h l k j)'], ['1 … 6', 'pestañas Inicio … Abandonados'], ['/', 'buscar por título o slug'], ['esc', 'borrar el filtro']]],
   ['Retomar y marcar', [['↵', 'retomar: abre la lección actual en el navegador'], ['m', 'marcar hasta acá'], ['x', 'marcar una lección suelta'], ['p', 'guardar minuto (9:15 o -3:45)'], ['u', 'deshacer: la lección vuelve a pendiente']]],
   ['Panel de lecciones', [['↑ ↓', 'elegir lección'], ['m x p u', 'cambiar la acción'], ['↵', 'confirmar'], ['esc', 'cerrar']]],
-  ['Estados', [['d', 'a Mis deseos (o + sobre la portada)'], ['c', 'al Catálogo (o ✓ sobre la portada)'], ['s', 'a En curso'], ['t', 'a Terminados'], ['b', 'a Abandonados'], ['J K', 'bajar / subir en Mis deseos']]],
+  ['Estados', [['d', 'a Mis deseos (o + sobre la portada)'], ['c', 'al Catálogo (o ✓ sobre la portada)'], ['s', 'a En curso'], ['t', 'a Terminados'], ['b', 'a Abandonados'], ['J K', 'bajar / subir en Mis deseos'], ['D', 'quitar del Catálogo (solo si nunca lo empezaste; va a la papelera de Obsidian)']]],
   ['Otros', [['a', 'agregar un curso por URL de master.dev'], ['o', 'abrir la nota en Obsidian'], ['r', 'recargar (también al volver a la ventana)'], ['?', 'esta ayuda']]],
 ];
 
@@ -633,7 +687,7 @@ function toggleHelp() {
 }
 
 function boot() {
-  $('app').innerHTML = '<div class="lt"><div id="top"></div><div id="main"></div><div class="lt-spacer"></div><div id="foot"></div></div><div id="panel"></div><div id="help"></div>';
+  $('app').innerHTML = '<div class="lt"><div id="top"></div><div id="main"></div><div class="lt-spacer"></div><div id="foot"></div></div><div id="panel"></div><div id="help"></div><div id="confirm"></div>';
   document.addEventListener('keydown', onPromptKey, true);
   document.addEventListener('keydown', onKey);
   document.addEventListener('input', onInput);
@@ -641,7 +695,7 @@ function boot() {
   document.addEventListener('error', onError, true);
   // Reload when the window gets the focus back (e.g. after Chrome).
   window.addEventListener('focus', () => {
-    if (!S.v || S.prompt || S.panel || S.busy) return;
+    if (!S.v || S.prompt || S.panel || S.confirm || S.busy) return;
     S.msg = '';
     S.err = false;
     load();

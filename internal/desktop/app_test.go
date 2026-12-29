@@ -241,6 +241,46 @@ func TestStatusAndReorder(t *testing.T) {
 	eq(t, "dropped", c.A+" | "+c.B+" | "+c.Detail, "2 / 5 lecciones | 36% | abandonado · L3 Basics · 36% visto · se puede retomar")
 }
 
+func TestRemove(t *testing.T) {
+	f := setup(t)
+	before := f.read(t, "landing.md")
+	if r := f.a.CanRemove("landing"); !r.OK {
+		t.Fatalf("CanRemove: %+v", r)
+	}
+	r := f.a.Remove("landing")
+	if !r.OK || !strings.Contains(r.Msg, "papelera de Obsidian") {
+		t.Fatalf("Remove: %+v", r)
+	}
+	if _, ok := f.a.State().Courses["landing"]; ok {
+		t.Error("landing still in State")
+	}
+	b, err := os.ReadFile(filepath.Join(filepath.Dir(f.dir), ".trash", "landing.md"))
+	if err != nil || string(b) != before {
+		t.Errorf("trash: %v", err)
+	}
+	if r := f.a.Remove("landing"); r.OK {
+		t.Error("removing twice should fail")
+	}
+}
+
+func TestRemoveRefused(t *testing.T) {
+	f := setup(t)
+	f.a.SetStatus("basic", "catalog") // started, back in the Catálogo
+	for slug, want := range map[string]string{"basic": "ya fue empezado", "loose": "no está en el Catálogo"} {
+		for _, r := range []Result{f.a.CanRemove(slug), f.a.Remove(slug)} {
+			if r.OK || !strings.Contains(r.Msg, want) {
+				t.Errorf("%s: %+v, want %q", slug, r, want)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(f.dir, slug+".md")); err != nil {
+			t.Errorf("%s moved", slug)
+		}
+	}
+	if !strings.Contains(f.a.State().Lists["catalog"].Note, "D quita") {
+		t.Error("Catálogo note does not mention D")
+	}
+}
+
 func TestOpen(t *testing.T) {
 	f := setup(t)
 	f.a.Resume("basic", 0)
