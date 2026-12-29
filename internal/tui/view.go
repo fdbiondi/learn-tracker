@@ -109,16 +109,24 @@ func (m *Model) View() string {
 }
 
 func (m *Model) topBar(w int) string {
-	parts := []string{sBrand.Render("learn")}
-	for i, name := range tabNames {
-		label := fmt.Sprintf("%d %s", i+1, name)
-		if i == m.tab {
-			parts = append(parts, sTab.Render(label))
-		} else {
-			parts = append(parts, sSecondary.Render(" "+label+" "))
+	build := func(compact bool) string {
+		parts := []string{sBrand.Render("learn")}
+		for i, name := range tabNames {
+			label := fmt.Sprintf("%d %s", i+1, name)
+			if i == m.tab {
+				parts = append(parts, sTab.Render(label))
+			} else if compact {
+				parts = append(parts, sSecondary.Render(fmt.Sprintf(" %d ", i+1)))
+			} else {
+				parts = append(parts, sSecondary.Render(" "+label+" "))
+			}
 		}
+		return strings.Join(parts, " ")
 	}
-	tabs := strings.Join(parts, " ")
+	tabs := build(false)
+	if lipgloss.Width(tabs) > w {
+		tabs = build(true) // narrow terminal: only the active tab keeps its name
+	}
 	now := m.o.Now()
 	clock := sSecondary.Render(core.FormatDay(now, true) + " " + now.Format("15:04"))
 	gap := w - lipgloss.Width(tabs) - lipgloss.Width(clock)

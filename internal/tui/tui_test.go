@@ -284,8 +284,7 @@ func TestRemoveLongTitleView(t *testing.T) {
 		t.Errorf("keys not visible:\n%s", v)
 	}
 	for _, l := range strings.Split(v, "\n") {
-		// The top bar already overflows 70 columns (pre-existing), so only the prompt line is checked.
-		if strings.Contains(l, "¿Quitar") && lipgloss.Width(l) > 70 {
+		if lipgloss.Width(l) > 70 {
 			t.Errorf("line wider than 70 (%d): %q", lipgloss.Width(l), l)
 		}
 	}
