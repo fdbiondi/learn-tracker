@@ -520,4 +520,11 @@ Transcripts de Claude Code (JSONL, grandes: buscar con `grep`/`jq`, no leer ente
 
 - **2026-12-24**: corregido el error de idioma `en-US` al importar playlists de YouTube (reintento con idioma base, sección 9.7), con tests; binarios reinstalados; agregadas las 3 playlists que fallaban. Revisados el historial de zsh y el scrollback de tmux: los 24 cursos encontrados tienen nota. Agregado el registro de `add` fallidos y `learn add --failed` (sección 9.7); binarios reinstalados. Paso a uso real: notas del vault revisadas (todas se conservan salvo `prueba.md`), CS50 en curso, Claude Code terminado, tarjetas `[Course]` fuera del Kanban. Sigue pendiente decidir qué sigue de 9.6.
 
+## Cursos quietos y aviso diario
+
+- **Qué es «quieto»**: un curso En curso con **3 días o más** desde su última sesión (o desde `started` si todavía no tiene sesiones). Los días se cuentan por fecha de calendario. La regla vive en `internal/core/stale.go`; no hay estado nuevo (todo sale de las notas).
+- **Marca**: la TUI y el escritorio muestran «quieto hace N días» en En curso. Se va sola al registrar una sesión o al pasarlo a Mis deseos (`d`) o Abandonados (`b`). Sin rachas, puntos ni medallas.
+- **`learn stale`** lista los quietos; **`learn stale --notify`** manda **una** notificación de la compu con todos juntos («2 cursos quietos» / «X (4 días), Y (6 días)») y no hace nada si no hay. Necesita `notify-send` (paquete libnotify).
+- **`learn reminder install|uninstall`** (`--dry-run`; `install --force`): escribe/borra `learn-stale.service` y `learn-stale.timer` en `~/.config/systemd/user/` y los activa con `systemctl --user`. El timer corre a las **9:00** todos los días, aunque la app esté cerrada; con `Persistent=true`, si la compu estaba apagada sale al prenderla, una sola vez. Hora y días fijos. Solo en la compu donde se instala.
+
 Prompt de continuación: `CONTINUE.md`.

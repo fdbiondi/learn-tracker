@@ -94,7 +94,8 @@ func TestState(t *testing.T) {
 	eq(t, "basic.A", b.A, "L3 Basics · 36%")
 	eq(t, "basic.B", b.B, "faltan 32m")
 	eq(t, "basic.Current", b.Current, 3)
-	if !strings.HasPrefix(b.Detail, "Ada Lovelace · lección 7:00 · capítulo 7:00 · curso 32m · llega ") {
+	// The fixture is idle for exactly 3 days on the test clock: "quieto".
+	if !strings.HasPrefix(b.Detail, "quieto hace 3 días · d a Mis deseos · b a Abandonados · Ada Lovelace · lección 7:00 · capítulo 7:00 · curso 32m · llega ") {
 		t.Errorf("basic.Detail = %q", b.Detail)
 	}
 	eq(t, "board.Meta", b.Board.Meta, "Ada Lovelace · 2 capítulos · 5 lecciones · 50m")
@@ -130,6 +131,43 @@ func TestState(t *testing.T) {
 	eq(t, "landing.Detail", l.Detail, "catálogo · 0 lecciones · 1h57 · d lo pasa a Mis deseos")
 	eq(t, "landing.Board.Now", l.Board.Now, "sin lecciones")
 	eq(t, "landing.chapters", len(l.Chapters), 3)
+}
+
+func (f *fixture) at(day int) {
+	f.a.o.Now = func() time.Time { return time.Date(2026, 1, day, 21, 40, 0, 0, time.UTC) }
+}
+
+func TestStale(t *testing.T) {
+	f := setup(t) // basic: last session 2026-01-05
+	f.at(9)
+	v := f.a.State()
+	eq(t, "stale", v.Courses["basic"].Stale, "quieto hace 4 días")
+	eq(t, "loose stale", v.Courses["loose"].Stale, "")
+	if d := v.Courses["basic"].Detail; !strings.HasPrefix(d, "quieto hace 4 días · d a Mis deseos · b a Abandonados") {
+		t.Errorf("detail = %q", d)
+	}
+	f.at(7)
+	eq(t, "2 days idle", f.a.State().Courses["basic"].Stale, "")
+
+	f.at(9)
+	if r := f.a.Mark("basic", 4, "one", ""); !r.OK {
+		t.Fatal(r)
+	}
+	eq(t, "after mark", f.a.State().Courses["basic"].Stale, "")
+}
+
+func TestStaleMoveOut(t *testing.T) {
+	for status, want := range map[string]string{"dropped": "status: dropped", "wishlist": "status: wishlist"} {
+		f := setup(t)
+		f.at(9)
+		if r := f.a.SetStatus("basic", status); !r.OK {
+			t.Fatal(r)
+		}
+		eq(t, status, f.a.State().Courses["basic"].Stale, "")
+		if got := f.read(t, "basic.md"); !strings.Contains(got, want) {
+			t.Errorf("note lacks %q", want)
+		}
+	}
 }
 
 func TestTopicRows(t *testing.T) {

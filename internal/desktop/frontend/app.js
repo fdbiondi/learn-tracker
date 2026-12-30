@@ -258,7 +258,7 @@ function cover(/** @type {string} */ slug, /** @type {number} */ row, /** @type 
   let quick = '';
   if (c.status === 'catalog') quick = `<button class="lt-quick" data-quick="wishlist" data-qslug="${esc(slug)}" title="Agregar a Mis deseos (d)" aria-label="Agregar ${esc(c.title)} a Mis deseos">${ICON_PLUS}</button>`;
   else if (c.status === 'wishlist') quick = `<button class="lt-quick on" data-quick="catalog" data-qslug="${esc(slug)}" title="Quitar de Mis deseos: vuelve al Catálogo (c)" aria-label="Quitar ${esc(c.title)} de Mis deseos">${ICON_CHECK}</button>`;
-  return `<div class="lt-cvw${sel ? ' sel' : ''}"><button class="lt-cv" data-slug="${esc(slug)}" data-row="${row}" data-col="${col}" data-sel="${sel ? 1 : 0}" aria-label="${esc(aria)}">${art}<span class="lt-meta"><span>${esc(c.a)}</span><b>${esc(c.b)}</b></span></button>${quick}</div>`;
+  return `<div class="lt-cvw${sel ? ' sel' : ''}"><button class="lt-cv" data-slug="${esc(slug)}" data-row="${row}" data-col="${col}" data-sel="${sel ? 1 : 0}" aria-label="${esc(aria)}">${art}<span class="lt-meta"><span>${esc(c.a)}</span><b>${esc(c.b)}</b></span>${c.stale ? `<span class="lt-stale">${esc(c.stale)}</span>` : ''}</button>${quick}</div>`;
 }
 
 function renderFoot() {

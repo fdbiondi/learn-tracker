@@ -290,6 +290,47 @@ func TestRemoveLongTitleView(t *testing.T) {
 	}
 }
 
+// at moves the TUI clock to a day in January 2026 and re-reads the notes.
+func (f *fixture) at(day int) {
+	f.m.o.Now = func() time.Time { return time.Date(2026, 1, day, 21, 40, 0, 0, time.UTC) }
+	f.m.reload("")
+}
+
+func TestStaleMark(t *testing.T) {
+	f := setup(t) // basic: last session 2026-01-05
+	f.at(9)
+	if v := f.view(); !strings.Contains(v, "quieto hace 4 días") {
+		t.Errorf("no mark:\n%s", v)
+	}
+	f.at(7)
+	if v := f.view(); strings.Contains(v, "quieto hace") {
+		t.Errorf("mark with 2 idle days:\n%s", v)
+	}
+}
+
+func TestStaleClearedBySession(t *testing.T) {
+	f := setup(t)
+	f.at(9)
+	f.keys(t, "tab", "down", "m")
+	if v := f.view(); strings.Contains(v, "quieto hace") {
+		t.Errorf("mark after session:\n%s", v)
+	}
+}
+
+func TestStaleMoveOut(t *testing.T) {
+	for key, status := range map[string]string{"b": "status: dropped", "d": "status: wishlist"} {
+		f := setup(t)
+		f.at(9)
+		f.keys(t, key)
+		if got := f.read(t, "basic.md"); !strings.Contains(got, status) {
+			t.Errorf("%s: note lacks %q", key, status)
+		}
+		if v := f.view(); strings.Contains(v, "quieto hace") {
+			t.Errorf("%s: mark remains:\n%s", key, v)
+		}
+	}
+}
+
 func TestRemove(t *testing.T) {
 	f := setup(t)
 	f.keys(t, "3", "D")
