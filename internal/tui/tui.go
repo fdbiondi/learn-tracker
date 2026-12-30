@@ -75,6 +75,7 @@ type Model struct {
 
 	notes []*core.Note
 	st    core.Stats
+	stale map[*core.Note]int // idle days of the "quieto" courses
 	warn  string
 
 	tab    int
@@ -162,6 +163,10 @@ func (m *Model) reload(slug string) {
 		m.warn = fmt.Sprintf("aviso: %d notas no se pudieron leer (%v)", len(errs), errs[0])
 	}
 	m.st = core.ComputeStats(notes, m.o.Now())
+	m.stale = map[*core.Note]int{}
+	for _, s := range core.Stale(notes, m.o.Now()) {
+		m.stale[s.Note] = s.Days
+	}
 	m.sel = 0
 	if slug != "" {
 		for i, n := range m.list() {

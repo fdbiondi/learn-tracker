@@ -118,6 +118,7 @@ type Course struct {
 	A        string    `json:"a"`        // cover meta, left
 	B        string    `json:"b"`        // cover meta, right (bold)
 	Detail   string    `json:"detail"`   // footer
+	Stale    string    `json:"stale"`    // "quieto hace N días", in-progress idle 3+ days
 	Current  int       `json:"current"`  // current lesson number, 0 = none
 	Board    Board     `json:"board"`
 	Chapters []Chapter `json:"chapters"`
@@ -227,8 +228,12 @@ func (a *App) build(notes []*core.Note, errs []error) View {
 		v.Tabs = append(v.Tabs, tab)
 	}
 
+	stale := map[*core.Note]int{}
+	for _, s := range core.Stale(notes, now) {
+		stale[s.Note] = s.Days
+	}
 	for _, n := range notes {
-		v.Courses[n.Slug()] = a.course(n, st, departs, now)
+		v.Courses[n.Slug()] = a.course(n, st, departs, now, stale[n])
 	}
 
 	// Inicio: En curso, Mis deseos, Catálogo by topic (first tag).
@@ -310,7 +315,7 @@ func plural(n int, one, many string) string {
 	return fmt.Sprintf("%d %s", n, many)
 }
 
-func (a *App) course(n *core.Note, st core.Stats, departs map[*core.Note]string, now time.Time) *Course {
+func (a *App) course(n *core.Note, st core.Stats, departs map[*core.Note]string, now time.Time, staleDays int) *Course {
 	s := n.Summarize()
 	c := &Course{
 		Slug: n.Slug(), Title: n.Title(), Source: n.Front.Get("source"), Teacher: n.Front.Get("teacher"),
@@ -342,6 +347,10 @@ func (a *App) course(n *core.Note, st core.Stats, departs map[*core.Note]string,
 			parts = append(parts, "capítulo "+core.FormatDuration(s.ChapterLeft))
 		}
 		c.Detail = join(append(parts, "curso "+core.FormatShort(s.Remaining), "llega "+arrival)...)
+		if staleDays > 0 {
+			c.Stale = core.StaleLabel(staleDays)
+			c.Detail = join(c.Stale, "d a Mis deseos", "b a Abandonados", c.Detail)
+		}
 	case "wishlist":
 		c.A = join(c.Teacher, total)
 		c.B = "sale " + departs[n]

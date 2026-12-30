@@ -231,6 +231,9 @@ func (m *Model) leftLines(w, h int) []string {
 		for i, n := range list {
 			s := n.Summarize()
 			row(i, n, fmt.Sprintf("%s %-4s %4s %11s", fit(n.Title(), tw), lessonLabel(s), fmt.Sprintf("%d%%", s.Progress), m.arrival(n)))
+			if d, ok := m.stale[n]; ok {
+				lines = append(lines, sSecondary.Render(fit("    "+core.StaleLabel(d)+" · d a deseos · b abandonar", w)))
+			}
 		}
 		if len(list) == 0 {
 			lines = append(lines, sSecondary.Render("  (nada en curso)"))
@@ -307,14 +310,18 @@ func (m *Model) detailLines(w, h int) []string {
 	}
 	s := n.Summarize()
 	meta := strings.Trim(strings.Join([]string{n.Front.Get("source"), n.Front.Get("teacher")}, " · "), " ·")
-	head := []string{
+	var head []string
+	if d, ok := m.stale[n]; ok {
+		head = append(head, sYellow.Render(fit(core.StaleLabel(d)+" — ↵ retomar · d a Mis deseos · b a Abandonados", w)))
+	}
+	head = append(head, []string{
 		sTitle.Render(runewidth.Truncate(n.Title(), w, "…")) + "  " + sSecondary.Render(runewidth.Truncate(meta, max(w-runewidth.StringWidth(n.Title())-2, 0), "…")),
 		sSecondary.Render(fit(n.Front.Get("url"), w)),
 		"",
 		sText.Render("Próxima parada  ") + sYellowB.Render(runewidth.Truncate(nextStop(s), max(w-16, 0), "…")),
 		"",
 		stationLine(n, s, w),
-	}
+	}...)
 	info := fmt.Sprintf("%s de %s · %d/%d lecciones", core.FormatShort(s.Watched), core.FormatShort(s.Total), s.DoneLessons, s.Lessons)
 	if a := m.arrival(n); a != "–" {
 		info += " · llegada " + core.FormatArrival(m.st.Arrivals[n].Date, m.o.Now(), true)
