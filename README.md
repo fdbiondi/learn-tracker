@@ -44,7 +44,7 @@ Para abrir cada parte: `learn <comando>`, `learn tui`, `learn-desktop` o el lanz
 
 El archivo es `~/.config/learn/config.toml` (respeta `$XDG_CONFIG_HOME`) y es opcional: si no existe se usan los valores por defecto.
 
-- `vault_path`: ruta del vault (por defecto `/home/fdbiondi/Documentos/Obsidian Vault/`).
+- `vault_path`: ruta de tu vault de Obsidian (el valor por defecto es la ruta del autor, `/home/fdbiondi/Documentos/Obsidian Vault/`, así que seguramente tengas que cambiarlo).
 - `courses_dir`: carpeta de cursos, relativa al vault (por defecto `4 Resources/Learning/Courses`).
 
 Para cambiar el vault: editá `vault_path`, o pisalo con la variable `LEARN_VAULT` o con `--vault <ruta>` (en `learn` y en `learn-desktop`). `learn config` muestra la configuración efectiva y de dónde sale cada valor.
@@ -63,12 +63,13 @@ Para probar un cambio sin tocar tu vault real:
 
 ```sh
 export LEARN_VAULT="$(mktemp -d)"
+mkdir -p "$LEARN_VAULT/.obsidian"
 go run ./cmd/learn init
 go run ./cmd/learn config
 go run ./cmd/learn ls --all
 ```
 
-`learn init` crea la carpeta de cursos y las plantillas en el vault temporal.
+`learn init` exige que el vault tenga la carpeta `.obsidian/` (por eso el `mkdir`); después crea la carpeta de cursos y las plantillas. Lo mismo vale si usás `--vault <ruta>` en vez de `LEARN_VAULT`.
 
 ## Uso básico
 
